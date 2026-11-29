@@ -1,0 +1,46 @@
+/usr/local/lib/python3.13/dist-packages/transformers/convert_slow_tokenizer.py:559: UserWarning: The sentencepiece tokenizer that you are converting to a fast tokenizer uses the byte fallback option which is not implemented in the fast tokenizers. In practice this means that the fast version of the tokenizer can produce unknown tokens whereas the sentencepiece version would have converted these unknown tokens into a sequence of byte tokens matching the original piece of text.
+  warnings.warn(
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795578480.226135     613 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Some weights of DebertaV2ForSequenceClassification were not initialized from the model checkpoint at microsoft/deberta-v3-small and are newly initialized: ['classifier.bias', 'classifier.weight', 'pooler.dense.bias', 'pooler.dense.weight']
+You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
+cpus 4 threads 4
+max_len 512 None
+B4 evidence selection + Knowledge v1 applied (budget 512 tokens); pairs slightly over budget (truncated): 0
+device cuda amp True micro 16
+step 50/1565 loss 1.1920 elapsed_h 0.01
+step 100/1565 loss 1.0585 elapsed_h 0.01
+step 150/1565 loss 0.9423 elapsed_h 0.02
+step 200/1565 loss 1.0918 elapsed_h 0.03
+step 250/1565 loss 1.0733 elapsed_h 0.03
+step 300/1565 loss 1.0210 elapsed_h 0.04
+epoch 1 {'accuracy_pct': np.float64(49.83), 'macro_f1_pct': np.float64(22.17), 'good_fit_recall_pct': np.float64(0.0)}
+step 350/1565 loss 1.1019 elapsed_h 0.05
+step 400/1565 loss 0.9876 elapsed_h 0.06
+step 450/1565 loss 0.7253 elapsed_h 0.06
+step 500/1565 loss 1.2735 elapsed_h 0.07
+step 550/1565 loss 0.8741 elapsed_h 0.08
+step 600/1565 loss 0.7838 elapsed_h 0.09
+epoch 2 {'accuracy_pct': np.float64(54.22), 'macro_f1_pct': np.float64(42.79), 'good_fit_recall_pct': np.float64(22.49)}
+step 650/1565 loss 0.8386 elapsed_h 0.10
+step 700/1565 loss 0.9285 elapsed_h 0.10
+step 750/1565 loss 0.8009 elapsed_h 0.11
+step 800/1565 loss 0.9398 elapsed_h 0.12
+step 850/1565 loss 0.7579 elapsed_h 0.12
+step 900/1565 loss 0.5261 elapsed_h 0.13
+epoch 3 {'accuracy_pct': np.float64(55.34), 'macro_f1_pct': np.float64(45.13), 'good_fit_recall_pct': np.float64(48.79)}
+step 950/1565 loss 0.7257 elapsed_h 0.14
+step 1000/1565 loss 0.7790 elapsed_h 0.15
+step 1050/1565 loss 0.8035 elapsed_h 0.16
+step 1100/1565 loss 0.7777 elapsed_h 0.16
+step 1150/1565 loss 0.6812 elapsed_h 0.17
+step 1200/1565 loss 0.3346 elapsed_h 0.18
+step 1250/1565 loss 0.6076 elapsed_h 0.18
+epoch 4 {'accuracy_pct': np.float64(57.66), 'macro_f1_pct': np.float64(53.3), 'good_fit_recall_pct': np.float64(34.95)}
+step 1300/1565 loss 0.5147 elapsed_h 0.19
+step 1350/1565 loss 0.4420 elapsed_h 0.20
+step 1400/1565 loss 0.8180 elapsed_h 0.21
+step 1450/1565 loss 0.2436 elapsed_h 0.22
+step 1500/1565 loss 0.7035 elapsed_h 0.22
+step 1550/1565 loss 0.3357 elapsed_h 0.23
+epoch 5 {'accuracy_pct': np.float64(56.45), 'macro_f1_pct': np.float64(49.21), 'good_fit_recall_pct': np.float64(36.68)}

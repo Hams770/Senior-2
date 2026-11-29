@@ -1,4 +1,7 @@
 # Fit classifier (FR-09), optional: without these the platform runs and shows the classifier as unavailable.
-# CPU build of PyTorch is enough (the model has 4.4 M parameters).
+# CPU build of PyTorch is enough. The final model (DeBERTa-v3-small) uses a SentencePiece tokenizer.
 torch>=2.2
 transformers==4.51.3
+sentencepiece==0.2.0
+protobuf>=4.25
+numpy

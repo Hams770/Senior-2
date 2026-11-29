@@ -1,0 +1,16 @@
+{
+ "model": "microsoft/deberta-v3-small",
+ "weights": "M7_deberta_kev_D1_s46_best.pt",
+ "weights_sha256": "4a3bdaf3696209d8ce82a9ff94e82c1749168f8f5192dacba02150f768c5d512",
+ "max_len": 512,
+ "input": "Knowledge v1 + B4 evidence selection, as in training",
+ "fp16": true,
+ "device": "Tesla T4",
+ "torch": "2.11.0+cu130",
+ "utc": "2026-11-29T14:33:27Z",
+ "note": "single run, see TEST_PLAN.md",
+ "script": "code/c_test_deberta_s46.py at commit d055d8ccb9f30d21dae1c655cd94eafb7c97b5db",
+ "validation_check": "accuracy 59.12, macro-F1 53.23, Good Fit recall 59.52, confusion [[433,53,93],[121,82,91],[61,56,172]]: identical to the recorded training result",
+ "prediction_files_md5": {"test_predictions.csv": "2188195736ea40fce9d9fba5ae563049", "validation_predictions.csv": "225a57da8b3f797e26bebfc58b19ca23"},
+ "prediction_files_location": "not kept: written in a temporary Kaggle session that has ended; the metrics and confusion matrices above are the full result"
+}

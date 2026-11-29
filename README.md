@@ -25,7 +25,7 @@ instead of letting the model decide.
 | Scoring engine | FR-10, FR-14, FR-15, NFR-08 | **Done**, defects D1, D2 and D3 fixed |
 | Audit log | FR-22 | **Done** for jobs, policies, staff and applications |
 | CV parser (text, sections, skills with excerpts, HR correction) | FR-06 – FR-08 | **Done** (PDF and DOCX; scanned CVs are reported, not read) |
-| Fit classifier service (BERT-Tiny M0, seed 42, from CS4085), SHA-256 checked, Good Fit review flag | FR-09, NFR-10 | **Done**; reproduces the recorded CS4085 results exactly ([check](evaluation/fr09_fit/)) |
+| Fit classifier service: DeBERTa-v3-small + knowledge + evidence (final model), BERT-Tiny + Knowledge as fallback, SHA-256 checked, Good Fit review flag | FR-09, NFR-10 | **Done**; each model reproduces its recorded validation result ([check](evaluation/fr09_fit/), [experiments](experiments/)) |
 | Skill assessments (MCQ graded by key, practical graded by HR rubric, time limit) | FR-11 – FR-13 | **Done** |
 | Provisional and final scores, ranking with breakdown, HR decisions, hiring outcome | FR-10, FR-14 – FR-16, FR-20 | **Done** |
 | Feedback drafts (anonymised; LLM if a key is set, otherwise a template) released only after HR approval | FR-17, FR-18 | **Done** |
@@ -40,6 +40,7 @@ cd backend
 python -m venv .venv && source .venv/bin/activate     # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 pip install -r requirements-model.txt              # fit classifier (PyTorch, CPU); optional
+python -m app.cli fetch-model                       # final fit model, 568 MB, checked by SHA-256; optional
 python -m app.cli create-admin admin@hiremind.test 'AdminPass123'
 uvicorn app.main:app --reload
 ```
@@ -51,7 +52,7 @@ By default the data is stored in SQLite (`backend/hiremind.db`). Settings go in 
 [`backend/.env.example`](backend/.env.example); the file is never committed): `DATABASE_URL` for PostgreSQL
 (`docker compose up -d` starts one), and `ANTHROPIC_API_KEY` to have feedback drafts written by the LLM instead of the template.
 
-**Tests:** `cd backend && pytest -q` (101 tests; 3 more run the real model when PyTorch is installed). On every push GitHub also runs a browser test of every screen and the
+**Tests:** `cd backend && pytest -q` (103 tests; 4 more run the real models when PyTorch is installed). On every push GitHub also runs a browser test of every screen and the
 non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are published to the `test-results` branch.
 
 ## Non-functional results (latest run)
@@ -80,18 +81,35 @@ The score is the weighted mean of the components that have evidence, using the j
 It is *provisional* while any weighted component is not assessed and *final* when all are present.
 ## The fit classifier (FR-09)
 
-The CS4085 model M0 (BERT-Tiny, seed 42, [`backend/models/`](backend/models/)) reads the CV text and the job text together
-and gives P(No Fit), P(Potential Fit) and P(Good Fit). HR sees these in the Candidates screen **as evidence only: they are
-not part of the score and never reject anyone.**
+Every experiment behind this classifier, from the CS4085 model to the final DeBERTa model, is in
+[`experiments/`](experiments/) with all results in [`experiments/RESULTS.md`](experiments/RESULTS.md).
 
-- **Integrity:** the weights are loaded only if their SHA-256 matches [`fit_model.json`](backend/models/fit_model.json).
-- **Same model as the paper:** CI runs the platform's own code on the frozen CS4085 splits; it reproduces validation
-  macro-F1 46.54% (identical confusion matrix) and test macro-F1 37.89% / Good Fit recall 15.07% (seed 42).
-- **Good Fit review flag:** the model misses most Good Fit pairs, so a candidate with P(Good Fit) ≥ 0.225 is flagged
-  "possible Good Fit · review". The threshold was chosen on validation only (the highest that still catches half of the
-  Good Fit pairs: 56% caught, 34.5% of candidates flagged, against 24% for the predicted label alone).
-- **Optional (NFR-10):** without `requirements-model.txt`, or with wrong weights, the platform works and says why the
-  classifier is unavailable. The first run downloads the pinned tokenizer from Hugging Face (about 1 MB).
+The classifier reads the CV text and the job text and gives P(No Fit), P(Potential Fit) and P(Good Fit). HR sees these
+in the Candidates screen **as evidence only: they are not part of the score and never reject anyone.** Two models are
+listed in [`fit_model.json`](backend/models/fit_model.json); the first that loads is used, and each prediction shows
+which model made it.
+
+| | Final model | Fallback |
+|---|---|---|
+| Model | DeBERTa-v3-small + Knowledge v1 + evidence selection, reviewed labels (D1), seed 46 | BERT-Tiny + Knowledge v1, seed 42 |
+| Input | knowledge line in front of the job text; the CV and job sentences that hold requirements and evidence, within 512 tokens | knowledge line in front of the job text, 512 tokens |
+| Weights | 568 MB, downloaded by `python -m app.cli fetch-model` | 17.6 MB, in [`backend/models/`](backend/models/) |
+| Validation (mean of 8 seeds) | accuracy 57.23, Good Fit recall 39.45, macro-F1 49.73 | accuracy 56.79, Good Fit recall 36.72, macro-F1 48.61 |
+| Test (run once) | accuracy 48.21, Good Fit recall 36.90, macro-F1 45.11, Potential recall 40.77 | accuracy 49.29, Good Fit recall 39.08, macro-F1 43.21, Potential recall 23.42 |
+| HR review flag | P(Good Fit) ≥ 0.35 | P(Good Fit) ≥ 0.25 |
+
+- **Choice:** DeBERTa is the only setting that beat the knowledge model on validation (accuracy and Good Fit recall
+  together, no other metric more than 2 points lower), and the supervisor adopted it. On test the two models are close;
+  DeBERTa is more balanced across the three classes.
+- **Integrity:** weights are loaded only if their SHA-256 matches the model card.
+- **Same inputs as in training:** the input pipeline is a frozen copy of the training code
+  ([`backend/app/fit_input/`](backend/app/fit_input/)). CI runs the platform's own code on the frozen validation split
+  and checks that each model reproduces its recorded result ([`evaluation/fr09_fit/`](evaluation/fr09_fit/)).
+- **Good Fit review flag:** a candidate whose P(Good Fit) reaches the threshold is flagged "possible Good Fit ·
+  review" even when another class is on top. Thresholds were chosen on validation only (reasons in the model card).
+- **Optional (NFR-10):** without `requirements-model.txt` the platform works and says why the classifier is
+  unavailable; without the DeBERTa file it uses the fallback. The first run downloads the pinned tokenizers from
+  Hugging Face.
 
 ## Main API endpoints
 
@@ -135,6 +153,7 @@ frontend/              screens (HTML, CSS, JavaScript): sign-in, 10 HR screens, 
 e2e/                   browser test that walks every screen and saves screenshots
 nfr/                   load, concurrency and restart tests
 evaluation/            FR-09 model check; kits for the tests that need people: UT-01 usability, AT-01 skill extraction accuracy
+experiments/           every fit-classifier experiment, one folder each, from CS4085 M0 to the final DeBERTa (RESULTS.md)
 backend/app/
   main.py              FastAPI application
   models.py            database tables (one per entity of the ERD)

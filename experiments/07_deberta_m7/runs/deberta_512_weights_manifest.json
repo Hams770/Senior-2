@@ -1,0 +1,134 @@
+{
+ "M7_deberta_k_D0_s42_best.pt": {
+  "run": "M7_deberta_k_D0_s42",
+  "original_file": "M7_deberta_s42_knowledge_best.pt",
+  "bytes": 567626315,
+  "sha256": "5b07a327669c001de7b627a409392e3cc5afc7fdee57faa7d689b2535937afc7"
+ },
+ "M7_deberta_k_D0_s43_best.pt": {
+  "run": "M7_deberta_k_D0_s43",
+  "original_file": "M7_deberta_s43_knowledge_best.pt",
+  "bytes": 567626315,
+  "sha256": "2efb6d4e33aa54cfdb9bdb4cef81fa003448e6940b6aa0b2730cd40c69fda2df"
+ },
+ "M7_deberta_k_D0_s44_best.pt": {
+  "run": "M7_deberta_k_D0_s44",
+  "original_file": "M7_deberta_s44_knowledge_best.pt",
+  "bytes": 567626315,
+  "sha256": "967ecfc5fe117a47a41ea19ffbc0794ff3821e4cc2d4b04a533f3d2523c20169"
+ },
+ "M7_deberta_k_D1_s42_best.pt": {
+  "run": "M7_deberta_k_D1_s42",
+  "original_file": "M7_deberta_s42_knowledge_D1_best.pt",
+  "bytes": 567626651,
+  "sha256": "50b8bfb92c64754bbdf51abcf62dccf8d44fae10087c10095994ee8fd4ec0d84"
+ },
+ "M7_deberta_k_D1_s43_best.pt": {
+  "run": "M7_deberta_k_D1_s43",
+  "original_file": "M7_deberta_s43_knowledge_D1_best.pt",
+  "bytes": 567626651,
+  "sha256": "da6c905d7ae59c5821612743f8dd2c20aa585f3a8b31fa35de420a13e50939dc"
+ },
+ "M7_deberta_k_D1_s44_best.pt": {
+  "run": "M7_deberta_k_D1_s44",
+  "original_file": "M7_deberta_s44_knowledge_D1_best.pt",
+  "bytes": 567626651,
+  "sha256": "7f9b2e4eabd6e476ac91a273b969f8de0a81d3ba025c18f0161a95c16a133588"
+ },
+ "M7_deberta_kev_D0_s42_best.pt": {
+  "run": "M7_deberta_kev_D0_s42",
+  "original_file": "M7_deberta_s42_knowledge_evidence_best.pt",
+  "bytes": 567627323,
+  "sha256": "2b85a8524bc5233fb04346f0803e6557f5d9e624fe1db0efce42480bbaa11f98"
+ },
+ "M7_deberta_kev_D0_s43_best.pt": {
+  "run": "M7_deberta_kev_D0_s43",
+  "original_file": "M7_deberta_s43_knowledge_evidence_best.pt",
+  "bytes": 567627323,
+  "sha256": "63bbfe323bd3257c3da590eccbdae1ad5dfa3b155eae959c87519522a2fe1e50"
+ },
+ "M7_deberta_kev_D0_s44_best.pt": {
+  "run": "M7_deberta_kev_D0_s44",
+  "original_file": "M7_deberta_s44_knowledge_evidence_best.pt",
+  "bytes": 567627323,
+  "sha256": "5ded491207c55847bee253450bb953f94c3ca786b9a731a44abeef611b89bbe8"
+ },
+ "M7_deberta_kev_D0_s45_best.pt": {
+  "run": "M7_deberta_kev_D0_s45",
+  "original_file": "M7_deberta_s45_knowledge_evidence_best.pt",
+  "bytes": 567627323,
+  "sha256": "72e4b269646f71660b033e1bd2529129953840bb4f6d224f5edfe667d388251b"
+ },
+ "M7_deberta_kev_D0_s46_best.pt": {
+  "run": "M7_deberta_kev_D0_s46",
+  "original_file": "M7_deberta_s46_knowledge_evidence_best.pt",
+  "bytes": 567627323,
+  "sha256": "9b11fcf861d527e63a983ba526c94b17e63f88d325c77388ae303c84ff7368d0"
+ },
+ "M7_deberta_kev_D0_s47_best.pt": {
+  "run": "M7_deberta_kev_D0_s47",
+  "original_file": "M7_deberta_s47_knowledge_evidence_best.pt",
+  "bytes": 567627323,
+  "sha256": "1ce46bd6fffc1235ef49692a691b600e04671f1e0f4ffe0a92ad91415e23bf2b"
+ },
+ "M7_deberta_kev_D0_s48_best.pt": {
+  "run": "M7_deberta_kev_D0_s48",
+  "original_file": "M7_deberta_s48_knowledge_evidence_best.pt",
+  "bytes": 567627323,
+  "sha256": "7a27f27792a1cfe209012c11bf9487703059e2e795f054fdbfd928ff59091702"
+ },
+ "M7_deberta_kev_D0_s49_best.pt": {
+  "run": "M7_deberta_kev_D0_s49",
+  "original_file": "M7_deberta_s49_knowledge_evidence_best.pt",
+  "bytes": 567627323,
+  "sha256": "541bb3d2f22b78a219ce97130c769ef09cd2f9583f1f6a8fb53d88ae766f8d8b"
+ },
+ "M7_deberta_kev_D1_s42_best.pt": {
+  "run": "M7_deberta_kev_D1_s42",
+  "original_file": "M7_deberta_s42_knowledge_evidence_D1_best.pt",
+  "bytes": 567627659,
+  "sha256": "ad6b63b0bcf2571af3f12717bb986146073e150b29753c6dd31d0374a2c0b953"
+ },
+ "M7_deberta_kev_D1_s43_best.pt": {
+  "run": "M7_deberta_kev_D1_s43",
+  "original_file": "M7_deberta_s43_knowledge_evidence_D1_best.pt",
+  "bytes": 567627659,
+  "sha256": "26926999090ded024c0031bf3d4a4c413ac1a6be6f5d2ee5be48640fb18e7bef"
+ },
+ "M7_deberta_kev_D1_s44_best.pt": {
+  "run": "M7_deberta_kev_D1_s44",
+  "original_file": "M7_deberta_s44_knowledge_evidence_D1_best.pt",
+  "bytes": 567627659,
+  "sha256": "2a45a75271466eacbee8f47dd196ea54cc0dd6af98b013e9a936244054bf0f2f"
+ },
+ "M7_deberta_kev_D1_s45_best.pt": {
+  "run": "M7_deberta_kev_D1_s45",
+  "original_file": "M7_deberta_s45_knowledge_evidence_D1_best.pt",
+  "bytes": 567627659,
+  "sha256": "a6f82051e215f72989d387c906e68fd8fa6375527ec322f011f5e6ec4fbe07ba"
+ },
+ "M7_deberta_kev_D1_s46_best.pt": {
+  "run": "M7_deberta_kev_D1_s46",
+  "original_file": "M7_deberta_s46_knowledge_evidence_D1_best.pt",
+  "bytes": 567627659,
+  "sha256": "4a3bdaf3696209d8ce82a9ff94e82c1749168f8f5192dacba02150f768c5d512"
+ },
+ "M7_deberta_kev_D1_s47_best.pt": {
+  "run": "M7_deberta_kev_D1_s47",
+  "original_file": "M7_deberta_s47_knowledge_evidence_D1_best.pt",
+  "bytes": 567627659,
+  "sha256": "18e4918f40adb4f5a3bbe69016793b0f47da9b6180bcab459d67b429f7f7f6fd"
+ },
+ "M7_deberta_kev_D1_s48_best.pt": {
+  "run": "M7_deberta_kev_D1_s48",
+  "original_file": "M7_deberta_s48_knowledge_evidence_D1_best.pt",
+  "bytes": 567627659,
+  "sha256": "f23dc7ae16f2af816f6367bea9f4eca0179a42e2ac4390f18d5847fee7c60fd7"
+ },
+ "M7_deberta_kev_D1_s49_best.pt": {
+  "run": "M7_deberta_kev_D1_s49",
+  "original_file": "M7_deberta_s49_knowledge_evidence_D1_best.pt",
+  "bytes": 567627659,
+  "sha256": "9f9633fcc46fe21e805890369cfd5904b4f047853d46f6497856ff3470068a0d"
+ }
+}

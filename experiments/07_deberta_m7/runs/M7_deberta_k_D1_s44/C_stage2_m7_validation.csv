@@ -1,0 +1,2 @@
+model,role,labels,max_len,train_rows,validation_rows,best_epoch,fit_seconds,inference_ms_per_pair,accuracy_pct,macro_f1_pct,no_fit_precision_pct,no_fit_recall_pct,no_fit_f1_pct,potential_fit_precision_pct,potential_fit_recall_pct,potential_fit_f1_pct,good_fit_precision_pct,good_fit_recall_pct,good_fit_f1_pct,confusion_true_rows_pred_cols
+M7_DeBERTa_s44_knowledge_D1,primary (single seed),"D1 TRAIN overlay, D0 validation",512,4993,1162,4,852.0,10.58,54.8193,47.2927,66.1267,77.5475,71.3831,39.9103,30.2721,34.4294,38.0769,34.2561,36.0656,"[[449,45,85],[129,89,76],[101,89,99]]"

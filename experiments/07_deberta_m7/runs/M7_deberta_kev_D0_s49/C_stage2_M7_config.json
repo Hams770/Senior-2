@@ -1,0 +1,18 @@
+{
+ "model": "microsoft/deberta-v3-small",
+ "revision": "a36c739020e01763fe789b4b85e2df55d6180012",
+ "seed": 49,
+ "epochs": 5,
+ "batch": 16,
+ "lr": 3e-05,
+ "max_len": 512,
+ "probe": null,
+ "checkpoint_rule": "best validation macro-F1 (same as M4; optimistic)",
+ "input_path": "B4 evidence selection + Knowledge v1 line, as E2",
+ "micro_batch": 16,
+ "stopped_early_by_wall_guard": false,
+ "pairs_over_budget": 0,
+ "test_set_read": false,
+ "labels": "D0",
+ "torch": "2.11.0+cu130"
+}

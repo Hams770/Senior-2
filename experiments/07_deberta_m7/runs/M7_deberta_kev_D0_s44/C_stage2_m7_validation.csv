@@ -1,0 +1,2 @@
+model,role,labels,max_len,train_rows,validation_rows,best_epoch,fit_seconds,inference_ms_per_pair,accuracy_pct,macro_f1_pct,no_fit_precision_pct,no_fit_recall_pct,no_fit_f1_pct,potential_fit_precision_pct,potential_fit_recall_pct,potential_fit_f1_pct,good_fit_precision_pct,good_fit_recall_pct,good_fit_f1_pct,confusion_true_rows_pred_cols
+M7_DeBERTa_s44_knowledge_evidence,primary (single seed),D0 original,512,4993,1162,5,874.5,10.79,58.4337,53.6484,76.5996,72.3661,74.4227,44.7059,38.7755,41.5301,40.5556,50.519,44.9923,"[[419,55,105],[71,114,109],[57,86,146]]"
