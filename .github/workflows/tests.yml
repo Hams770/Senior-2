@@ -43,7 +43,6 @@ jobs:
         working-directory: backend
         run: |
           python -m app.cli fetch-model
-          python -c "from huggingface_hub import model_info; print('microsoft/deberta-v3-small revision', model_info('microsoft/deberta-v3-small').sha)"
       - name: Real-model tests (FR-09)
         working-directory: backend
         run: pytest -q -s tests/test_fit_model.py
