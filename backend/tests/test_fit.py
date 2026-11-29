@@ -35,13 +35,14 @@ def test_fr09_prediction_is_stored_when_the_candidate_applies(client):
     fit = client.get(f"/api/applications/{app_id}/fit", headers=hr).json()
     p = fit["prediction"]
     assert p["label"] == "Good Fit" and abs(sum(p["probabilities"].values()) - 1) < 1e-9
-    assert p["model_version"].startswith("M0_s42_lr0.0001 (6ac7862e")
+    assert p["model_version"].startswith("M7_deberta_kev_D1_s46 (4a3bdaf3")
     row = client.get(f"/api/jobs/{jid}/candidates", headers=hr).json()[0]
     assert row["fit"]["label"] == "Good Fit"
 
 
 def test_fr09_review_flag_follows_the_threshold(client):
-    t = fit_model.CARD["review_threshold"]
+    t = fit_model.review_threshold()
+    assert t == 0.35
     hr, _, app_id, _ = applied(client, p_good=t)  # at the threshold: flagged even though No Fit is the top label
     p = client.get(f"/api/applications/{app_id}/fit", headers=hr).json()["prediction"]
     assert p["needs_hr_review"] is True
@@ -97,8 +98,30 @@ def test_fr09_weights_with_a_wrong_sha256_are_refused(tmp_path, monkeypatch):
 
 
 def test_fr09_shipped_weights_match_the_model_card():
+    """The fallback model ships with the repository; the final model is downloaded and checked by fetch-model."""
     card = json.loads((config.MODEL_DIR / "fit_model.json").read_text())
-    assert fit_model.sha256_file(config.MODEL_DIR / card["weights_file"]) == card["weights_sha256"]
+    final, fallback = card["models"]
+    assert final["name"].startswith("M7_deberta") and len(final["weights_parts"]) == 7
+    assert fit_model.sha256_file(config.MODEL_DIR / fallback["weights_file"]) == fallback["weights_sha256"]
+
+
+def test_fr09_missing_final_weights_says_how_to_fetch_them(monkeypatch, tmp_path):
+    monkeypatch.setattr(config, "FIT_ENABLED", True)
+    monkeypatch.setattr(config, "MODEL_DIR", tmp_path)
+    fit_model.reset()
+    st = fit_model.status()
+    assert st["available"] is False
+    assert "M7_deberta_kev_D1_s46: Weights file not found" in st["reason"] and "fetch-model" in st["reason"]
+    assert "M4_bert_tiny_knowledge_s42" in st["reason"]  # the fallback was tried too
+
+
+def test_fr09_each_model_has_its_own_review_threshold():
+    final, fallback = fit_model.MODELS
+    fit_model.set_backend(lambda pairs: [[0.5, 0.2, 0.3]] * len(pairs), card=fallback)
+    r = fit_model.predict("cv", "job")
+    assert r.needs_hr_review is True and r.model_version.startswith("M4_bert_tiny_knowledge_s42")  # 0.30 >= 0.25
+    fit_model.set_backend(lambda pairs: [[0.5, 0.2, 0.3]] * len(pairs), card=final)
+    assert fit_model.predict("cv", "job").needs_hr_review is False  # 0.30 < 0.35
 
 
 def test_fr09_only_the_owning_hr_sees_the_prediction(client):

@@ -1,21 +1,125 @@
 {
-  "_comment": "FR-09 fit classifier. Weights from the CS4085 Deep Learning project (github.com/Hams770/HireMind-DL), frozen deployment seed 42. The platform refuses to load a weights file whose SHA-256 differs from the value below.",
-  "name": "M0_s42_lr0.0001",
-  "weights_file": "M0_s42_lr0.0001.pt",
-  "weights_sha256": "6ac7862edea03cba6c9f7854c45f7c7fc470b0c54518ebb8791f571f08997d71",
-  "base_model": "google/bert_uncased_L-2_H-128_A-2",
-  "base_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
-  "labels": ["No Fit", "Potential Fit", "Good Fit"],
-  "max_length": 256,
-  "truncation": "longest_first",
-  "padding": "max_length",
-  "review_threshold": 0.225,
-  "review_rule": "A candidate is flagged 'possible Good Fit, HR review' when P(Good Fit) >= review_threshold. Chosen on the validation split only (test results are not used for choosing): the highest threshold (step 0.025) that still flags at least half of the Good Fit pairs of the validation split. On validation 0.225 flags 34.5% of pairs and catches 56.1% of Good Fit, against 23.9% for the predicted label alone. See test-results/fit_model_report.md.",
-  "recorded_results": {
-    "validation_macro_f1": 46.536276922018175,
-    "validation_confusion": [[475, 65, 39], [152, 102, 40], [122, 98, 69]],
-    "test_macro_f1": 37.892486687401004,
-    "test_accuracy": 46.333143831722566,
-    "test_good_fit_recall": 15.065502183406112
-  }
+  "_comment": "FR-09 fit classifier. Models in order of preference; the first that loads is used. The platform refuses any weights file whose SHA-256 differs from the value here. Every experiment and result: experiments/ (RESULTS.md).",
+  "labels": [
+    "No Fit",
+    "Potential Fit",
+    "Good Fit"
+  ],
+  "models": [
+    {
+      "name": "M7_deberta_kev_D1_s46",
+      "description": "DeBERTa-v3-small + Knowledge v1 + B4 evidence selection, trained on the reviewed labels (D1), seed 46. Final model, adopted by the supervisor. Trained by Rawan (experiments/07_deberta_m7_rawan).",
+      "input": "knowledge+evidence",
+      "weights_file": "M7_deberta_kev_D1_s46_best.pt",
+      "weights_sha256": "4a3bdaf3696209d8ce82a9ff94e82c1749168f8f5192dacba02150f768c5d512",
+      "weights_parts": [
+        "https://raw.githubusercontent.com/RAWANKHOJAH/HireMind-DeBERTa-512/6191a75adf566e34f672ebf06e6a4bc8e83541d4/weights/M7_deberta_kev_D1_s46_best.pt.part00",
+        "https://raw.githubusercontent.com/RAWANKHOJAH/HireMind-DeBERTa-512/6191a75adf566e34f672ebf06e6a4bc8e83541d4/weights/M7_deberta_kev_D1_s46_best.pt.part01",
+        "https://raw.githubusercontent.com/RAWANKHOJAH/HireMind-DeBERTa-512/6191a75adf566e34f672ebf06e6a4bc8e83541d4/weights/M7_deberta_kev_D1_s46_best.pt.part02",
+        "https://raw.githubusercontent.com/RAWANKHOJAH/HireMind-DeBERTa-512/6191a75adf566e34f672ebf06e6a4bc8e83541d4/weights/M7_deberta_kev_D1_s46_best.pt.part03",
+        "https://raw.githubusercontent.com/RAWANKHOJAH/HireMind-DeBERTa-512/6191a75adf566e34f672ebf06e6a4bc8e83541d4/weights/M7_deberta_kev_D1_s46_best.pt.part04",
+        "https://raw.githubusercontent.com/RAWANKHOJAH/HireMind-DeBERTa-512/6191a75adf566e34f672ebf06e6a4bc8e83541d4/weights/M7_deberta_kev_D1_s46_best.pt.part05",
+        "https://raw.githubusercontent.com/RAWANKHOJAH/HireMind-DeBERTa-512/6191a75adf566e34f672ebf06e6a4bc8e83541d4/weights/M7_deberta_kev_D1_s46_best.pt.part06"
+      ],
+      "base_model": "microsoft/deberta-v3-small",
+      "base_revision": "main",
+      "max_length": 512,
+      "truncation": "longest_first",
+      "padding": "max_length",
+      "review_threshold": 0.35,
+      "review_rule": "A candidate is flagged 'possible Good Fit, HR review' when P(Good Fit) >= review_threshold. Chosen on the validation split only. On validation, 0.35 sends 33.5% of candidates to HR and catches 64.0% of Good Fit pairs (47.6% of flagged pairs are Good Fit). The team's earlier rule (highest threshold that catches at least half of Good Fit on validation) gives 0.45 for this seed, but seed 46 is the most optimistic of 8 seeds (test Good Fit recall 36.90 against 59.52 on validation), so the team kept a safety margin. See experiments/RESULTS.md, section 4.",
+      "recorded_results": {
+        "validation_accuracy": 59.12,
+        "validation_macro_f1": 53.23,
+        "validation_good_fit_recall": 59.52,
+        "validation_confusion": [
+          [
+            433,
+            53,
+            93
+          ],
+          [
+            121,
+            82,
+            91
+          ],
+          [
+            61,
+            56,
+            172
+          ]
+        ],
+        "validation_mean_of_8_seeds": {
+          "accuracy": 57.23,
+          "macro_f1": 49.73,
+          "good_fit_recall": 39.45,
+          "good_fit_precision": 48.55,
+          "potential_recall": 32.61
+        },
+        "test_accuracy": 48.21,
+        "test_macro_f1": 45.11,
+        "test_good_fit_recall": 36.9,
+        "test_good_fit_precision": 33.73,
+        "test_confusion": [
+          [
+            498,
+            158,
+            201
+          ],
+          [
+            132,
+            181,
+            131
+          ],
+          [
+            144,
+            145,
+            169
+          ]
+        ],
+        "test_note": "run once on 29 Nov 2026 after the choice (experiments/07_deberta_m7_rawan/test_s46); validation was reproduced exactly first on a T4 GPU in fp16"
+      }
+    },
+    {
+      "name": "M4_bert_tiny_knowledge_s42",
+      "description": "BERT-Tiny + Knowledge v1, original labels, seed 42, 512 tokens. Fallback when the DeBERTa weights are not installed. Trained in CI on 17 Nov (experiments/04_knowledge_v1, experiments/05_test_17nov_bert_tiny).",
+      "input": "knowledge",
+      "weights_file": "M4_bert_tiny_knowledge_s42.pt",
+      "weights_sha256": "cdd6b38503d708ecb9acd8a4be387893367013675e445b1693c56f9a6ada4d8b",
+      "base_model": "google/bert_uncased_L-2_H-128_A-2",
+      "base_revision": "30b0a37ccaaa32f332884b96992754e246e48c5f",
+      "max_length": 512,
+      "truncation": "longest_first",
+      "padding": "max_length",
+      "review_threshold": 0.25,
+      "review_rule": "Team decision of 11 Nov for the 512-token BERT-Tiny models, chosen on validation. On the test split (run once) it sent 39.4% of candidates to HR and 52.4% of Good Fit pairs reached HR.",
+      "recorded_results": {
+        "validation_accuracy": 57.4,
+        "validation_macro_f1": 50.66,
+        "validation_good_fit_recall": 36.68,
+        "test_accuracy": 49.29,
+        "test_macro_f1": 43.21,
+        "test_good_fit_recall": 39.08,
+        "test_good_fit_precision": 35.24,
+        "test_note": "run once on 17 Nov 2026 (experiments/05_test_17nov_bert_tiny)",
+        "validation_confusion": [
+          [
+            454,
+            56,
+            69
+          ],
+          [
+            129,
+            107,
+            58
+          ],
+          [
+            84,
+            99,
+            106
+          ]
+        ]
+      }
+    }
+  ]
 }

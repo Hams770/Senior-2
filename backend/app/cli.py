@@ -1,4 +1,5 @@
-"""Create the first admin account:  python -m app.cli create-admin admin@example.com 'StrongPass123'"""
+"""Create the first admin account:  python -m app.cli create-admin admin@example.com 'StrongPass123'
+Download the final fit model (568 MB, checked by SHA-256):  python -m app.cli fetch-model"""
 import sys
 
 from sqlalchemy import select
@@ -21,6 +22,10 @@ def create_admin(email: str, password: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 4 or sys.argv[1] != "create-admin":
+    if len(sys.argv) == 2 and sys.argv[1] == "fetch-model":
+        from . import fit_model
+        fit_model.fetch_weights()
+    elif len(sys.argv) == 4 and sys.argv[1] == "create-admin":
+        create_admin(sys.argv[2], sys.argv[3])
+    else:
         sys.exit(__doc__)
-    create_admin(sys.argv[2], sys.argv[3])
