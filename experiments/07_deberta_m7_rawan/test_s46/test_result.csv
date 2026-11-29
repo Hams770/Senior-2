@@ -1,0 +1,2 @@
+model,split,rows,class_counts,pairs_over_budget,accuracy_pct,macro_f1_pct,no_fit_precision_pct,no_fit_recall_pct,no_fit_f1_pct,potential_fit_precision_pct,potential_fit_recall_pct,potential_fit_f1_pct,good_fit_precision_pct,good_fit_recall_pct,good_fit_f1_pct,confusion_true_rows_pred_cols
+M7_deberta_kev_D1_s46,test,1759,"[857, 444, 458]",0,48.2092,45.1068,64.3411,58.1097,61.0668,37.3967,40.7658,39.0086,33.7325,36.8996,35.245,"[[498,158,201],[132,181,131],[144,145,169]]"

@@ -80,6 +80,9 @@ The score is the weighted mean of the components that have evidence, using the j
 It is *provisional* while any weighted component is not assessed and *final* when all are present.
 ## The fit classifier (FR-09)
 
+Every experiment behind this classifier, from the CS4085 model to the final DeBERTa model, is in
+[`experiments/`](experiments/) with all results in [`experiments/RESULTS.md`](experiments/RESULTS.md).
+
 The CS4085 model M0 (BERT-Tiny, seed 42, [`backend/models/`](backend/models/)) reads the CV text and the job text together
 and gives P(No Fit), P(Potential Fit) and P(Good Fit). HR sees these in the Candidates screen **as evidence only: they are
 not part of the score and never reject anyone.**
@@ -135,6 +138,7 @@ frontend/              screens (HTML, CSS, JavaScript): sign-in, 10 HR screens, 
 e2e/                   browser test that walks every screen and saves screenshots
 nfr/                   load, concurrency and restart tests
 evaluation/            FR-09 model check; kits for the tests that need people: UT-01 usability, AT-01 skill extraction accuracy
+experiments/           every fit-classifier experiment, one folder each, from CS4085 M0 to the final DeBERTa (RESULTS.md)
 backend/app/
   main.py              FastAPI application
   models.py            database tables (one per entity of the ERD)
