@@ -1,8 +1,8 @@
-# 06 · Dr. Naila's improvement plan (A1–E3), carried out by Mervat
+# 06 · Dr. Naila's improvement plan (A1–E3)
 
 The supervisor's plan (19 Nov 2026) asked which factor explains the weak Good Fit detection (labels, evidence
 representation or classifier), changing one factor at a time on fixed splits, with means over seeds and the test split
-left untouched. This folder is Mervat's complete work, copied from HIREMINDPROJECT/HireMind-Plan without changes
+left untouched. This folder is the complete plan work, copied from HIREMINDPROJECT/HireMind-Plan without changes
 (except: notebook outputs cleared, raw run archives and weights left out). **Start with `FINAL_REPORT.md`**;
 `00_overview/FINAL_RESULTS_REPORT.md` is the source of every number and `00_overview/PLAN_COMPLIANCE_CHECKLIST_v4.md`
 maps each plan item to its files.

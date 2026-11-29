@@ -16,7 +16,7 @@ Mean over seeds unless a seed is named. Source files are linked in each folder.
 | **Final** | **DeBERTa-v3-small + knowledge + evidence, 512** | **D1** | **8** | **57.23** | **49.73** | **39.45** | **48.55** | **32.61** | **07** |
 
 D0 = original labels. D1 = D0 plus 255 corrections from the two-reviewer review of 400 training pairs (training split only).
-The knowledge-line row is Mervat's reproduction (A1); the first run gave 56.79 / 48.59 / 36.85 / 43.66 (seed 45 differs for a documented reason).
+The knowledge-line row is the plan's reproduction (A1); the first run gave 56.79 / 48.59 / 36.85 / 43.66 (seed 45 differs for a documented reason).
 The 8-seed control row is from the CI run log of 17 Nov; its per-run files were not published.
 
 **DeBERTa is the only setting that passes the selection rule on the mean of 8 seeds:** accuracy +0.44, GF recall +2.73,
@@ -84,7 +84,7 @@ How to read it:
 ## 4. HR review flag of the served model
 
 The platform flags a candidate "possible Good Fit, HR review" when P(Good Fit) ≥ the threshold, even if Good Fit is not
-the top class. For DeBERTa seed 46 (validation predictions in `07_deberta_m7_rawan/runs/M7_deberta_kev_D1_s46/`):
+the top class. For DeBERTa seed 46 (validation predictions in `07_deberta_m7/runs/M7_deberta_kev_D1_s46/`):
 
 | Threshold | Candidates sent to HR | GF caught | GF among flagged |
 |---|---|---|---|

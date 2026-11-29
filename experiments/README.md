@@ -20,17 +20,17 @@ without losing Good Fit precision, macro-F1 or Potential Fit recall.
 
 ## The experiments, in order
 
-| Folder | Experiment | Who | What changed | Validation result (mean of seeds) | Outcome |
-|---|---|---|---|---|---|
-| [01_dl_baseline_m0_256](01_dl_baseline_m0_256) | CS4085 model M0 | team (DL course) | BERT-Tiny, 256 tokens | acc 52.50, GF recall 16.96 (3 seeds) | starting point |
-| [02_m0_512_tokens](02_m0_512_tokens) | 256 → 512 tokens | Mervat, Hams | input length | acc 54.33, GF recall 31.72 (3 seeds) | adopted |
-| [03_pre_plan_experiments_rawan](03_pre_plan_experiments_rawan) | V3–V8.3 and follow-ups | Rawan | class weights, ordinal loss, evidence order, label down-weighting, cues | single-seed exploratory | not adopted |
-| [04_knowledge_v1](04_knowledge_v1) | Knowledge line | Hams | skills-check line before the job text | acc 56.79, GF recall 36.72 (8 seeds) | adopted |
-| [05_test_17nov_bert_tiny](05_test_17nov_bert_tiny) | Test of the BERT-Tiny models | Hams | run once on test | see RESULTS.md | reported |
-| [06_supervisor_plan_mervat](06_supervisor_plan_mervat) | Dr. Naila's improvement plan A1–E3 | Mervat | labels (D1), evidence selection, models M1–M6, M8 | no setting passed the rule | evidence kept, models not adopted |
-| [07_deberta_m7_rawan](07_deberta_m7_rawan) | M7 DeBERTa-v3-small | Rawan | larger encoder with knowledge + evidence, D1 labels | acc 57.23, GF recall 39.45 (8 seeds) | **final model** |
+| Folder | Experiment | What changed | Validation result (mean of seeds) | Outcome |
+|---|---|---|---|---|
+| [01_dl_baseline_m0_256](01_dl_baseline_m0_256) | CS4085 model M0 | BERT-Tiny, 256 tokens | acc 52.50, GF recall 16.96 (3 seeds) | starting point |
+| [02_m0_512_tokens](02_m0_512_tokens) | 256 → 512 tokens | input length | acc 54.33, GF recall 31.72 (3 seeds) | adopted |
+| [03_pre_plan_experiments](03_pre_plan_experiments) | V3–V8.3 and follow-ups | class weights, ordinal loss, evidence order, label down-weighting, cues | single-seed exploratory | not adopted |
+| [04_knowledge_v1](04_knowledge_v1) | Knowledge line | skills-check line before the job text | acc 56.79, GF recall 36.72 (8 seeds) | adopted |
+| [05_test_17nov_bert_tiny](05_test_17nov_bert_tiny) | Test of the BERT-Tiny models | run once on test | see RESULTS.md | reported |
+| [06_supervisor_plan](06_supervisor_plan) | Dr. Naila's improvement plan A1–E3 | labels (D1), evidence selection, models M1–M6, M8 | no setting passed the rule | evidence kept, models not adopted |
+| [07_deberta_m7](07_deberta_m7) | M7 DeBERTa-v3-small | larger encoder with knowledge + evidence, D1 labels | acc 57.23, GF recall 39.45 (8 seeds) | **final model** |
 
-Inside `06_supervisor_plan_mervat`, each model of the plan has its own place:
+Inside `06_supervisor_plan`, each model of the plan has its own place:
 
 | Model | What it is | Where |
 |---|---|---|
@@ -41,4 +41,4 @@ Inside `06_supervisor_plan_mervat`, each model of the plan has its own place:
 | M5 at 512 | DistilBERT, every plan step repeated at 512 on GPU | `M5_distilbert_512_followup/` |
 | M6 | MiniLM + logistic regression | `C_models/C_stage2_m3_m6_validation.csv` |
 | M8 | DistilBERT hybrid (evidence + knowledge + structured features) and ablations | `D_experiments/E5_ABLATION_REPORT.md`, `D_experiments/M8_colab_gpu_seeds43-45.csv` |
-| M7 | DeBERTa-v3-small | folder `07_deberta_m7_rawan` |
+| M7 | DeBERTa-v3-small | folder `07_deberta_m7` |

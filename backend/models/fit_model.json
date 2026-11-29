@@ -8,7 +8,7 @@
   "models": [
     {
       "name": "M7_deberta_kev_D1_s46",
-      "description": "DeBERTa-v3-small + Knowledge v1 + B4 evidence selection, trained on the reviewed labels (D1), seed 46. Final model, adopted by the supervisor. Trained by Rawan (experiments/07_deberta_m7_rawan).",
+      "description": "DeBERTa-v3-small + Knowledge v1 + B4 evidence selection, trained on the reviewed labels (D1), seed 46. Final model, adopted by the supervisor (experiments/07_deberta_m7).",
       "input": "knowledge+evidence",
       "weights_file": "M7_deberta_kev_D1_s46_best.pt",
       "weights_sha256": "4a3bdaf3696209d8ce82a9ff94e82c1749168f8f5192dacba02150f768c5d512",
@@ -77,7 +77,7 @@
             169
           ]
         ],
-        "test_note": "run once on 29 Nov 2026 after the choice (experiments/07_deberta_m7_rawan/test_s46); validation was reproduced exactly first on a T4 GPU in fp16",
+        "test_note": "run once on 29 Nov 2026 after the choice (experiments/07_deberta_m7/test_s46); validation was reproduced exactly first on a T4 GPU in fp16",
         "validation_platform_cpu": "Reproduced by the platform's code on CPU in fp32 (CI, 29 Nov 2026): accuracy 59.04, macro-F1 53.17, Good Fit recall 59.52; one validation pair changes class against the fp16 GPU run."
       }
     },

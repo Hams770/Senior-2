@@ -1,4 +1,4 @@
-# 07 · M7 DeBERTa-v3-small (final model), by Rawan
+# 07 · M7 DeBERTa-v3-small (final model)
 
 **Model.** `microsoft/deberta-v3-small` with a 3-class head, 512 tokens. Input as in the plan's E2: the Knowledge v1
 line in front of the job text, and B4 evidence selection (the sentences with requirements and matching CV evidence
@@ -38,7 +38,7 @@ DeBERTa is more balanced across the three classes. `TEST_PLAN.md` was written wh
 the supervisor adopted DeBERTa afterwards.
 
 **Weights.** All 22 runs: GitHub release `deberta-512-weights-v1` of RAWANKHOJAH/HireMind-DeBERTa-512 (checksums in
-`runs/deberta_512_weights_manifest.json`) and Rawan's Drive folder `HireMind_DeBERTa_512/weights`. Seeds 44 and 46 are
+`runs/deberta_512_weights_manifest.json`) and the team Drive folder `HireMind_DeBERTa_512/weights`. Seeds 44 and 46 are
 also in that repository's `weights/` folder, split into parts under 100 MB. The platform downloads seed 46 and checks
 its SHA-256 before use (`backend/app/fit_model.py`).
 

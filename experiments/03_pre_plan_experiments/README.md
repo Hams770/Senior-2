@@ -1,6 +1,6 @@
-# 03 · Rawan's experiments before the supervisor's plan (V3–V8.3 and follow-ups)
+# 03 · Experiments before the supervisor's plan (V3–V8.3 and follow-ups)
 
-Rawan explored many ways to raise Good Fit recall. They are documented in her diagnostic report for Dr. Naila
+Many ways to raise Good Fit recall were explored before the plan. They are documented in the diagnostic report for Dr. Naila
 (`Technical_Diagnostic_for_Dr_Naila.pdf`, 19 Nov 2026), which also describes the data cleaning and the split.
 
 **Before the knowledge line**

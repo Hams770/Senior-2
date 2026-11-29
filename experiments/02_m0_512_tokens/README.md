@@ -1,9 +1,9 @@
 # 02 · 256 → 512 tokens
 
 Same model and settings as folder 01; only the input length changes from 256 to 512 tokens (the Senior II midterm
-commitment). Mervat trained seeds 42–44 at 512 (and one class-weighted run, weight 1.5 on Good Fit) on Colab; the
+commitment). Seeds 42–44 were trained at 512 (and one class-weighted run, weight 1.5 on Good Fit) on Colab; the
 check here (`compare_256_512.py`, run in GitHub Actions by `eval-512.workflow.yml`) reloads every weight file, verifies
-its SHA-256, reproduces Mervat's confusion matrices, and compares 256 and 512 on validation only.
+its SHA-256, reproduces the recorded confusion matrices, and compares 256 and 512 on validation only.
 
 | Length | Seeds | Accuracy | Macro-F1 | Good Fit recall | Good Fit precision |
 |---|---|---|---|---|---|

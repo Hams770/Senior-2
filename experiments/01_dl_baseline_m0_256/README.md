@@ -13,4 +13,4 @@ batch 16, 3 epochs. Code, data preparation, splits and the paper's results are i
 
 Main problem: the median CV–job pair is about 1,563 tokens, so 256 tokens show the model about a sixth of the text,
 and Good Fit is rarely found. The seed-42 weights (`backend/models/M0_s42_lr0.0001.pt`, SHA-256 6ac7862e…) were the platform's first
-FR-09 model until 29 Nov 2026; the file is in this repository's history and in HireMind-DL. Validation numbers: `../02_m0_512_tokens/compare_256_512.md`; test numbers: `../05_test_17nov_bert_tiny/final_test.md`.
+FR-09 model until 29 Nov 2026. They stay in `backend/models/` for reference; the platform no longer serves them. Validation numbers: `../02_m0_512_tokens/compare_256_512.md`; test numbers: `../05_test_17nov_bert_tiny/final_test.md`.

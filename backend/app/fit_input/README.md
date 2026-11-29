@@ -1,8 +1,8 @@
 # Fit classifier input pipeline (frozen)
 
-The final model (DeBERTa-v3-small, `experiments/07_deberta_m7_rawan`) was trained on inputs built by these modules, so
+The final model (DeBERTa-v3-small, `experiments/07_deberta_m7`) was trained on inputs built by these modules, so
 the platform builds its inputs with the **same files, unchanged**. They are copied from
-HIREMINDPROJECT/HireMind-Plan, `code/e2-evidence/e2/` at commit 7a6bc28 (Mervat's plan steps B1 and B4):
+HIREMINDPROJECT/HireMind-Plan, `code/e2-evidence/e2/` at commit 7a6bc28 (plan steps B1 and B4):
 
 | File | What it does | SHA-256 (first 16) |
 |---|---|---|
