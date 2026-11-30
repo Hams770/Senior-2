@@ -1,4 +1,4 @@
-# 📚 Project documents
+# 🗄️ Earlier submissions
 
 ## 🎤 Midterm (Phase 1, October 2026)
 

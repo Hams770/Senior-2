@@ -39,6 +39,8 @@ jobs:
         with:
           path: backend/models/M7_deberta_kev_D1_s46_best.pt
           key: fit-weights-4a3bdaf3696209d8
+      - name: Dataset download script rebuilds the frozen split
+        run: pip install pandas==2.2.3 && python dataset/get_dataset.py --d1
       - name: Download the final model (DeBERTa) and check its SHA-256
         working-directory: backend
         run: |
