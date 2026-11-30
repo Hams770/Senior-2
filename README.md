@@ -8,11 +8,12 @@ HireMind helps HR teams screen CVs for a job, verify claimed skills with short a
 candidates with a transparent, HR-weighted score. The AI only supplies evidence: **HR makes every
 decision, and the system never rejects a candidate automatically.**
 
-**The fit classifier** (No Fit / Potential Fit / Good Fit) comes from our CS4085 Deep Learning project:
-[github.com/Hams770/HireMind-DL](https://github.com/Hams770/HireMind-DL). That repository holds the dataset
-splits, training and evaluation code, and the held-out test results (BERT-Tiny M0: macro-F1 33.70%,
-Good Fit recall 16.16%). The low Good Fit recall is why the platform flags possible Good Fit candidates for HR review
-instead of letting the model decide.
+**The fit classifier** (No Fit / Potential Fit / Good Fit) started as our CS4085 Deep Learning project
+([github.com/Hams770/HireMind-DL](https://github.com/Hams770/HireMind-DL)), whose BERT-Tiny model found few Good Fit
+candidates. During this project it was improved step by step (longer input, a skills-check "knowledge" line, evidence
+selection, and finally DeBERTa-v3-small): on the held-out test split, Good Fit recall rose from 15.07% to 36.90% and
+macro-F1 from 37.89% to 45.11%. Every experiment is in [`experiments/`](experiments/). Because Good Fit is still the
+hardest class, the platform also flags possible Good Fit candidates for HR review instead of letting the model decide.
 
 ## Status
 
@@ -55,12 +56,12 @@ By default the data is stored in SQLite (`backend/hiremind.db`). Settings go in 
 **Tests:** `cd backend && pytest -q` (104 tests; 4 more run the real models when PyTorch is installed). On every push GitHub also runs a browser test of every screen and the
 non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are published to the `test-results` branch.
 
-## Non-functional results (latest run)
+## Non-functional results (latest run, with the final DeBERTa model)
 
 | Test | Requirement | Target | Measured |
 |---|---|---|---|
-| PT-01 | NFR-01 | Dashboard p95 ≤ 2 s (10 users, 200 requests) | p95 0.6 s, 0 errors |
-| PT-02 | NFR-02 | CV analysis p95 ≤ 120 s over 50 CVs | p95 0.11 s, 50/50 parsed (see `nfr_report.md` for the run with the classifier) |
+| PT-01 | NFR-01 | Dashboard p95 ≤ 2 s (10 users, 200 requests) | p95 1.2 s, 0 errors |
+| PT-02 | NFR-02 | CV analysis p95 ≤ 120 s over 50 CVs | p95 0.8 s with the DeBERTa fit prediction, 50/50 parsed and predicted |
 | PT-03 | NFR-03 | 100 simultaneous applications, none lost or duplicated | 100 stored, 100 unique |
 | ST-01 | NFR-04 | No access outside role and ownership | 22 protected endpoints × anonymous / wrong role / other HR refused; forged, expired and tampered tokens refused |
 | RT-01 | NFR-06 | Retries ≤ 2, invalid files rejected, data survives a restart | Passed |
