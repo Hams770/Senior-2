@@ -52,7 +52,7 @@ By default the data is stored in SQLite (`backend/hiremind.db`). Settings go in 
 [`backend/.env.example`](backend/.env.example); the file is never committed): `DATABASE_URL` for PostgreSQL
 (`docker compose up -d` starts one), and `ANTHROPIC_API_KEY` to have feedback drafts written by the LLM instead of the template.
 
-**Tests:** `cd backend && pytest -q` (103 tests; 4 more run the real models when PyTorch is installed). On every push GitHub also runs a browser test of every screen and the
+**Tests:** `cd backend && pytest -q` (104 tests; 4 more run the real models when PyTorch is installed). On every push GitHub also runs a browser test of every screen and the
 non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are published to the `test-results` branch.
 
 ## Non-functional results (latest run)
@@ -152,7 +152,7 @@ which model made it.
 frontend/              screens (HTML, CSS, JavaScript): sign-in, 10 HR screens, candidate portal
 e2e/                   browser test that walks every screen and saves screenshots
 nfr/                   load, concurrency and restart tests
-evaluation/            FR-09 model check; kits for the tests that need people: UT-01 usability, AT-01 skill extraction accuracy
+evaluation/            FR-09 model check; kits for the tests that need people: UT-01 usability, AT-01 skill extraction accuracy; demo data
 experiments/           every fit-classifier experiment, one folder each, from CS4085 M0 to the final DeBERTa (RESULTS.md)
 backend/app/
   main.py              FastAPI application
