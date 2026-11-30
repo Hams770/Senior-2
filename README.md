@@ -12,7 +12,7 @@ Team: Hams Aljohani · Rawan Khojah · Mervat Orri
 
 🔗 **Related repository:** our CS4085 Deep Learning project, where the fit classifier comes from: [github.com/Hams770/HireMind-DL](https://github.com/Hams770/HireMind-DL)
 
-📚 **Project documents** (requirements, design, midterm report): [`docs/`](docs/)
+📚 **Project documents** (requirements, design, architecture, midterm report and presentation): [`docs/`](docs/)
 
 [![Tests](https://github.com/Hams770/Senior-2/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Hams770/Senior-2/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
@@ -176,7 +176,7 @@ frontend/              screens (HTML, CSS, JavaScript): sign-in, 10 HR screens, 
 e2e/                   browser test that walks every screen and saves screenshots
 nfr/                   load, concurrency and restart tests
 evaluation/            FR-09 model check; kits for the tests that need people: UT-01 usability, AT-01 skill extraction accuracy; demo data
-docs/                  requirement analysis, design document and midterm report (PDF)
+docs/                  midterm report and slides; requirement analysis, design and architecture (PDF)
 experiments/           every fit-classifier experiment, one folder each, from CS4085 M0 to the final DeBERTa (RESULTS.md)
 backend/app/
   main.py              FastAPI application
