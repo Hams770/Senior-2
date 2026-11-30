@@ -6,7 +6,7 @@
 
 **AI-Assisted Recruitment with Verified Skills and HR-Led Decisions** 🧠🤝
 
-CS 4177 Senior Project II · Effat University · Supervisor: Dr. Naila Marir
+CS 4177 Senior Project II · Effat University · Supervisors: Dr. Naila Marir · Dr. Fidaa Abed
 
 Team: Hams Aljohani · Rawan Khojah · Mervat Orri
 
