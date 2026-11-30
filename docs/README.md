@@ -1,9 +1,5 @@
 # 📚 Project documents
 
-The documents submitted during Senior Project II, as submitted (not edited here). Some pages use the earlier working
-name *SmartRecruit AI*; the platform is HireMind. What was finally built, and how it differs from these plans, is in the
-main [README](../README.md).
-
 ## 🎤 Midterm (Phase 1, October 2026)
 
 | Document | Contents |
@@ -19,3 +15,4 @@ main [README](../README.md).
 | [A1_Design_Document.pdf](assignments/A1_Design_Document.pdf) | Use cases, domain classes, ERD and cardinalities, sequence diagrams, system architecture | Database tables (`backend/app/models.py`) and API structure |
 | [A1_Gap_and_Correction_Report.pdf](assignments/A1_Gap_and_Correction_Report.pdf) | What was corrected from Senior Project I and why | |
 | [A2_Architecture.pdf](assignments/A2_Architecture.pdf) | The layered architecture: presentation, API, AI and evaluation, data | Overall structure of `frontend/` and `backend/` |
+| [A3_Phase1_Report.pdf](assignments/A3_Phase1_Report.pdf) | Phase 1 progress report of the interface prototype (September 2026) | ⚠️ The figures in it (87% AI accuracy, 18% accuracy gain, 248 candidates, cost savings, an active learning loop) came from the prototype's sample data and are not measured results. The midterm report corrected them; measured results are in the main README and `experiments/RESULTS.md` |
