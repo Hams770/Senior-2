@@ -20,7 +20,7 @@ from sklearn.metrics import confusion_matrix, f1_score
 from transformers import AutoConfig, AutoModelForSequenceClassification, AutoTokenizer
 
 ROOT = Path(__file__).resolve().parents[2]
-W = ROOT / "eval_weights"
+W = Path(__file__).resolve().parent / "weights"  # this folder's weights/ (eval_weights/ when it first ran)
 BASE, REV = "google/bert_uncased_L-2_H-128_A-2", "30b0a37ccaaa32f332884b96992754e246e48c5f"
 MODELS = {  # name: (file, max_len, sha256, recorded validation confusion or None)
     "256_s42": (ROOT / "backend/models/M0_s42_lr0.0001.pt", 256, "6ac7862edea03cba6c9f7854c45f7c7fc470b0c54518ebb8791f571f08997d71"),

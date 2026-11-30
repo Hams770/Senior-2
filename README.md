@@ -1,38 +1,56 @@
+<div align="center">
+
+<img src="frontend/img/logo.svg" alt="HireMind logo" width="96">
+
 # HireMind Intelligence Platform
 
-**AI-Assisted Recruitment with Verified Skills and HR-Led Decisions**
-CS 4177 Senior Project II · Effat University · Supervisor: Dr. Fidaa Abed
+**AI-Assisted Recruitment with Verified Skills and HR-Led Decisions** 🧠🤝
+
+CS 4177 Senior Project II · Effat University · Supervisor: Dr. Naila Marir
+
 Team: Hams Aljohani · Rawan Khojah · Mervat Orri
 
-HireMind helps HR teams screen CVs for a job, verify claimed skills with short assessments, and rank
-candidates with a transparent, HR-weighted score. The AI only supplies evidence: **HR makes every
+[![Tests](https://github.com/Hams770/Senior-2/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Hams770/Senior-2/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-CPU-EE4C2C?logo=pytorch&logoColor=white)
+![Model](https://img.shields.io/badge/Fit%20model-DeBERTa--v3--small-5B4BC4)
+![Requirements](https://img.shields.io/badge/Functional%20requirements-22%2F22-2E8B57)
+
+</div>
+
+---
+
+📄 HireMind helps HR teams screen CVs for a job, verify claimed skills with short assessments, and rank
+candidates with a transparent, HR-weighted score. The AI only supplies evidence: **👩‍💼 HR makes every
 decision, and the system never rejects a candidate automatically.**
 
-**The fit classifier** (No Fit / Potential Fit / Good Fit) started as our CS4085 Deep Learning project
+🤖 **The fit classifier** (No Fit / Potential Fit / Good Fit) started as our CS4085 Deep Learning project
 ([github.com/Hams770/HireMind-DL](https://github.com/Hams770/HireMind-DL)), whose BERT-Tiny model found few Good Fit
 candidates. During this project it was improved step by step (longer input, a skills-check "knowledge" line, evidence
 selection, and finally DeBERTa-v3-small): on the held-out test split, Good Fit recall rose from 15.07% to 36.90% and
 macro-F1 from 37.89% to 45.11%. Every experiment is in [`experiments/`](experiments/). Because Good Fit is still the
 hardest class, the platform also flags possible Good Fit candidates for HR review instead of letting the model decide.
 
-## Status
+## ✅ Status
 
 | Part | Requirements | Status |
 |---|---|---|
-| Interface: 10 HR screens + candidate portal + sign-in, connected to the API, new visual identity | FR-19, FR-21 | **Done** ([`frontend/`](frontend/)) |
-| Login, roles, ownership checks | FR-01, FR-02, NFR-04 | **Done** (backend + tests) |
-| Jobs and versioned scoring policies | FR-03, FR-04 | **Done** |
-| CV upload (PDF/DOCX, ≤ 10 MB, private storage) | FR-05, FR-19 | **Done**, defects D4 and D5 fixed |
-| Scoring engine | FR-10, FR-14, FR-15, NFR-08 | **Done**, defects D1, D2 and D3 fixed |
-| Audit log | FR-22 | **Done** for jobs, policies, staff and applications |
-| CV parser (text, sections, skills with excerpts, HR correction) | FR-06 – FR-08 | **Done** (PDF and DOCX; scanned CVs are reported, not read) |
-| Fit classifier service: DeBERTa-v3-small + knowledge + evidence (final model), BERT-Tiny + Knowledge as fallback, SHA-256 checked, Good Fit review flag | FR-09, NFR-10 | **Done**; each model reproduces its recorded validation result ([check](evaluation/fr09_fit/), [experiments](experiments/)) |
-| Skill assessments (MCQ graded by key, practical graded by HR rubric, time limit) | FR-11 – FR-13 | **Done** |
-| Provisional and final scores, ranking with breakdown, HR decisions, hiring outcome | FR-10, FR-14 – FR-16, FR-20 | **Done** |
-| Feedback drafts (anonymised; LLM if a key is set, otherwise a template) released only after HR approval | FR-17, FR-18 | **Done** |
-| Analytics computed only from stored records | FR-21 | **Done** |
+| Interface: 10 HR screens + candidate portal + sign-in, connected to the API, new visual identity | FR-19, FR-21 | ✅ **Done** ([`frontend/`](frontend/)) |
+| Login, roles, ownership checks | FR-01, FR-02, NFR-04 | ✅ **Done** (backend + tests) |
+| Jobs and versioned scoring policies | FR-03, FR-04 | ✅ **Done** |
+| CV upload (PDF/DOCX, ≤ 10 MB, private storage) | FR-05, FR-19 | ✅ **Done**, defects D4 and D5 fixed |
+| Scoring engine | FR-10, FR-14, FR-15, NFR-08 | ✅ **Done**, defects D1, D2 and D3 fixed |
+| Audit log | FR-22 | ✅ **Done** for jobs, policies, staff and applications |
+| CV parser (text, sections, skills with excerpts, HR correction) | FR-06 – FR-08 | ✅ **Done** (PDF and DOCX; scanned CVs are reported, not read) |
+| Fit classifier service: DeBERTa-v3-small + knowledge + evidence (final model), BERT-Tiny + Knowledge as fallback, SHA-256 checked, Good Fit review flag | FR-09, NFR-10 | ✅ **Done**; each model reproduces its recorded validation result ([check](evaluation/fr09_fit/), [experiments](experiments/)) |
+| Skill assessments (MCQ graded by key, practical graded by HR rubric, time limit) | FR-11 – FR-13 | ✅ **Done** |
+| Provisional and final scores, ranking with breakdown, HR decisions, hiring outcome | FR-10, FR-14 – FR-16, FR-20 | ✅ **Done** |
+| Feedback drafts (anonymised; LLM if a key is set, otherwise a template) released only after HR approval | FR-17, FR-18 | ✅ **Done** |
+| Analytics computed only from stored records | FR-21 | ✅ **Done** |
 
-## Run it
+## 🚀 Run it
 
 Requires Python 3.11 or newer.
 
@@ -46,31 +64,31 @@ python -m app.cli create-admin admin@hiremind.test 'AdminPass123'
 uvicorn app.main:app --reload
 ```
 
-- API documentation (try every endpoint): http://127.0.0.1:8000/docs
-- The platform: http://127.0.0.1:8000/login.html (sign in with the admin account, add an HR account in Settings, or create a candidate account on the sign-in page)
+- 📘 API documentation (try every endpoint): http://127.0.0.1:8000/docs
+- 🖥️ The platform: http://127.0.0.1:8000/login.html (sign in with the admin account, add an HR account in Settings, or create a candidate account on the sign-in page)
 
 By default the data is stored in SQLite (`backend/hiremind.db`). Settings go in `backend/.env` (copy
 [`backend/.env.example`](backend/.env.example); the file is never committed): `DATABASE_URL` for PostgreSQL
 (`docker compose up -d` starts one), and `ANTHROPIC_API_KEY` to have feedback drafts written by the LLM instead of the template.
 
-**Tests:** `cd backend && pytest -q` (104 tests; 4 more run the real models when PyTorch is installed). On every push GitHub also runs a browser test of every screen and the
+🧪 **Tests:** `cd backend && pytest -q` (104 tests; 4 more run the real models when PyTorch is installed). On every push GitHub also runs a browser test of every screen and the
 non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are published to the `test-results` branch.
 
-## Non-functional results (latest run, with the final DeBERTa model)
+## 📊 Non-functional results (latest run, with the final DeBERTa model)
 
 | Test | Requirement | Target | Measured |
 |---|---|---|---|
-| PT-01 | NFR-01 | Dashboard p95 ≤ 2 s (10 users, 200 requests) | p95 1.2 s, 0 errors |
-| PT-02 | NFR-02 | CV analysis p95 ≤ 120 s over 50 CVs | p95 0.8 s with the DeBERTa fit prediction, 50/50 parsed and predicted |
-| PT-03 | NFR-03 | 100 simultaneous applications, none lost or duplicated | 100 stored, 100 unique |
-| ST-01 | NFR-04 | No access outside role and ownership | 22 protected endpoints × anonymous / wrong role / other HR refused; forged, expired and tampered tokens refused |
-| RT-01 | NFR-06 | Retries ≤ 2, invalid files rejected, data survives a restart | Passed |
-| RP-01 | NFR-08 | Same inputs and policy give the same score | Passed |
-| FT-01 | NFR-09 | 10 CV pairs differing in an irrelevant attribute | 0 differences in skills or score |
-| UT-01 | NFR-05 | 4 of 5 users finish a task in 5 minutes, SUS reported | To do with real participants ([kit](evaluation/ut01_usability/)) |
-| AT-01 | NFR-07 | Skill extraction micro-F1 ≥ 0.85 on 30 annotated CVs | To do: team annotation ([kit](evaluation/at01_extraction/)) |
+| PT-01 | NFR-01 | Dashboard p95 ≤ 2 s (10 users, 200 requests) | ✅ p95 1.2 s, 0 errors |
+| PT-02 | NFR-02 | CV analysis p95 ≤ 120 s over 50 CVs | ✅ p95 0.8 s with the DeBERTa fit prediction, 50/50 parsed and predicted |
+| PT-03 | NFR-03 | 100 simultaneous applications, none lost or duplicated | ✅ 100 stored, 100 unique |
+| ST-01 | NFR-04 | No access outside role and ownership | ✅ 22 protected endpoints × anonymous / wrong role / other HR refused; forged, expired and tampered tokens refused |
+| RT-01 | NFR-06 | Retries ≤ 2, invalid files rejected, data survives a restart | ✅ Passed |
+| RP-01 | NFR-08 | Same inputs and policy give the same score | ✅ Passed |
+| FT-01 | NFR-09 | 10 CV pairs differing in an irrelevant attribute | ✅ 0 differences in skills or score |
+| UT-01 | NFR-05 | 4 of 5 users finish a task in 5 minutes, SUS reported | ⏳ In progress with real participants ([kit](evaluation/ut01_usability/)) |
+| AT-01 | NFR-07 | Skill extraction micro-F1 ≥ 0.85 on 30 annotated CVs | ⏳ In progress: team annotation ([kit](evaluation/at01_extraction/)) |
 
-## How a candidate is scored
+## 🧮 How a candidate is scored
 
 | Component | Evidence | Who provides it |
 |---|---|---|
@@ -80,7 +98,7 @@ non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are publ
 
 The score is the weighted mean of the components that have evidence, using the job's latest policy.
 It is *provisional* while any weighted component is not assessed and *final* when all are present.
-## The fit classifier (FR-09)
+## 🤖 The fit classifier (FR-09)
 
 Every experiment behind this classifier, from the CS4085 model to the final DeBERTa model, is in
 [`experiments/`](experiments/) with all results in [`experiments/RESULTS.md`](experiments/RESULTS.md).
@@ -99,20 +117,20 @@ which model made it.
 | Test (run once) | accuracy 48.21, Good Fit recall 36.90, macro-F1 45.11, Potential recall 40.77 | accuracy 49.29, Good Fit recall 39.08, macro-F1 43.21, Potential recall 23.42 |
 | HR review flag | P(Good Fit) ≥ 0.35 | P(Good Fit) ≥ 0.25 |
 
-- **Choice:** DeBERTa is the only setting that beat the knowledge model on validation (accuracy and Good Fit recall
+- 🏆 **Choice:** DeBERTa is the only setting that beat the knowledge model on validation (accuracy and Good Fit recall
   together, no other metric more than 2 points lower), and the supervisor adopted it. On test the two models are close;
   DeBERTa is more balanced across the three classes.
-- **Integrity:** weights are loaded only if their SHA-256 matches the model card.
-- **Same inputs as in training:** the input pipeline is a frozen copy of the training code
+- 🔒 **Integrity:** weights are loaded only if their SHA-256 matches the model card.
+- 🔁 **Same inputs as in training:** the input pipeline is a frozen copy of the training code
   ([`backend/app/fit_input/`](backend/app/fit_input/)). CI runs the platform's own code on the frozen validation split
   and checks that each model reproduces its recorded result ([`evaluation/fr09_fit/`](evaluation/fr09_fit/)).
-- **Good Fit review flag:** a candidate whose P(Good Fit) reaches the threshold is flagged "possible Good Fit ·
+- 🚩 **Good Fit review flag:** a candidate whose P(Good Fit) reaches the threshold is flagged "possible Good Fit ·
   review" even when another class is on top. Thresholds were chosen on validation only (reasons in the model card).
-- **Optional (NFR-10):** without `requirements-model.txt` the platform works and says why the classifier is
+- 🧩 **Optional (NFR-10):** without `requirements-model.txt` the platform works and says why the classifier is
   unavailable; without the DeBERTa file it uses the fallback. The first run downloads the pinned tokenizers from
   Hugging Face.
 
-## Main API endpoints
+## 🔌 Main API endpoints
 
 | Method and path | Who | Purpose |
 |---|---|---|
@@ -147,7 +165,7 @@ which model made it.
 | `GET /api/model/status` | HR | Is the classifier loaded, and if not why |
 | `GET /api/audit` | admin | Audit log |
 
-## Structure
+## 🗂️ Structure
 
 ```
 frontend/              screens (HTML, CSS, JavaScript): sign-in, 10 HR screens, candidate portal
@@ -165,12 +183,13 @@ backend/app/
   audit.py             audit log
   feedback_writer.py   anonymised feedback drafts (LLM or template)
   routers/             auth, jobs, applications, assessments, evaluations, feedback, admin endpoints
-backend/models/        M0 weights (seed 42) and model card
+backend/models/        fit model weights (fallback and CS4085 M0; DeBERTa downloaded) and model card
+backend/app/fit_input/ frozen input pipeline of the fit model (knowledge line, evidence selection)
 backend/tests/         automated tests (TC-01 to TC-08, TC-10 to TC-18, TC-20, D1-D5, ST-01, NFR-08, FR-22)
 docker-compose.yml     local PostgreSQL
 ```
 
-## Defects from the midterm and their fixes
+## 🐞 Defects from the midterm and their fixes
 
 | ID | Defect | Fix | Test |
 |---|---|---|---|

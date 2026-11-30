@@ -13,4 +13,7 @@ its SHA-256, reproduces the recorded confusion matrices, and compares 256 and 51
 
 **Outcome:** 512 tokens adopted for every later experiment. The class-weighted run raised accuracy but not Good Fit
 recall against 512 seed 42 (43.60), so it was not adopted. Full table, CPU latency and HR review-flag options:
-`compare_256_512.md`. Test of the 512 model: folder 05.
+`compare_256_512.md`.
+
+`weights/` holds every weight file of this comparison (256: seeds 43 and 44; 512: seeds 42–44 and the class-weighted
+run), 17.6 MB each; their SHA-256 values are checked in `compare_256_512.py`. The 256 seed-42 file is `backend/models/M0_s42_lr0.0001.pt`. Test of the 512 model: folder 05.

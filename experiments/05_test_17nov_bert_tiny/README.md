@@ -11,5 +11,5 @@ split once for three models (`final_test.py`). Nothing was changed after the tes
 | BERT-Tiny + Knowledge v1, 512 | 49.29 | 43.21 | 39.08 | 35.24 | P(GF) ≥ 0.25 | 39.4% | 52.4% |
 
 Confusion matrices and all columns: `final_test.md` / `final_test.json`. The knowledge model's weights
-(17.6 MB, SHA-256 `cdd6b385…ada4d8b`, see `info.json`) are on the `final-results` branch of this repository.
+(17.6 MB, SHA-256 `cdd6b385…ada4d8b`, see `info.json`) are in `backend/models/M4_bert_tiny_knowledge_s42.pt`: the platform's fallback model.
 The final model (DeBERTa) was tested later, once: folder 07.
