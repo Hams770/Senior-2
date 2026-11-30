@@ -26,5 +26,5 @@ p ≈ 0.01, 0.02, 0.13). **Adopted.** An ensemble of the seeds lowered GF recall
 30% of the job's required skills found, Potential Fit 39% (`results/knowledge_signal.json`), so the labels do not
 simply follow skill coverage. About 38% of missed Good Fit pairs are accounting jobs and 13% Salesforce jobs.
 
-`Knowledge_update_17Nov_Arabic.pdf` is the team summary of this work (Arabic). The validation prediction files
+The validation prediction files
 contain IDs, labels and probabilities only; the job-title column was removed to keep dataset text out of the repository.

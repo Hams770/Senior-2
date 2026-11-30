@@ -3,7 +3,7 @@
 The supervisor's plan (19 Nov 2026) asked which factor explains the weak Good Fit detection (labels, evidence
 representation or classifier), changing one factor at a time on fixed splits, with means over seeds and the test split
 left untouched. This folder is the complete plan work, copied from HIREMINDPROJECT/HireMind-Plan without changes
-(except: notebook outputs cleared, raw run archives and weights left out). **Start with `FINAL_REPORT.md`**;
+(except: notebook outputs cleared; raw run archives, weights and the written reports left out).
 `00_overview/FINAL_RESULTS_REPORT.md` is the source of every number and `00_overview/PLAN_COMPLIANCE_CHECKLIST_v4.md`
 maps each plan item to its files.
 

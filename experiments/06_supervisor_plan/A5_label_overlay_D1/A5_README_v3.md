@@ -17,7 +17,7 @@ Date 24 Nov 2026. D0 (original labels) and splits/splits.csv (SHA-256 2ff3926c�
 - 255 labels changed; all 255 are inside the 400-case A4 sample; changed rows = the 255 CHANGE decisions; D1 label = the decision file's label in all 400 A4 cases; the D0 label in the decision file matches splits.csv in all 400.
 - Validation (1,162) and test (1,759) are untouched; D1 changes TRAIN labels only.
 - Class mix TRAIN: D0 No 2,533 / Potential 1,231 / Good 1,229 → D1 No 2,615 / Potential 1,337 / Good 1,041. Transitions: Good→Potential 119, Good→No 75, Potential→No 31, No→Potential 24, Potential→Good 6.
-- How the 400 were decided (from the decision file): where Amina and Reema agreed (262), D1 follows them in 260; on the 138 disagreements D1 equals Amina's label in 72, Reema's in 66.
+- How the 400 were decided (from the decision file): where Reviewer A and Reviewer B agreed (262), D1 follows them in 260; on the 138 disagreements D1 equals Reviewer A's label in 72, Reviewer B's in 66.
 
 ## Files here (IDs and labels only; no CV/job text)
 train_labels_v1.csv, change_log_ids_only.csv (255 rows), A4_400_case_decisions.csv, D1_variant_summary.json, approval screenshot.

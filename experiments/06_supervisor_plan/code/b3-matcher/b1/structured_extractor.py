@@ -1,7 +1,7 @@
 """HireMind B1 structured extractor (rule-based, deterministic). v3.1 (24 Nov 2026): sentence splitter also splits spaced sentences
 ("Python required. Preferred: AWS."); v3.0 split only glued ones, so a cue could retype a whole spaced paragraph (found on TRAIN: 90% of job texts contain spaced boundaries).
 
-Adapted from the team's evidence_v2.py (Mervat) and backend/app/skills.py (Senior-2 @ec28dfc).
+Adapted from the team's evidence_v2.py and backend/app/skills.py (Senior-2 @ec28dfc).
 What was kept: the SKILLS vocabulary, CONTEXT_ONLY handling, negation idea, offset-preserving design.
 What was changed (reason in schema.md): the real dataset text has headings and sentences glued together
 ("SummaryDetail-oriented...", "needed.Computed ..."), so line-equals-heading section detection never fires.

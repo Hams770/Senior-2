@@ -1,6 +1,6 @@
 """HireMind B1 structured extractor (rule-based, deterministic).
 
-Adapted from the team's evidence_v2.py (Mervat) and backend/app/skills.py (Senior-2 @ec28dfc).
+Adapted from the team's evidence_v2.py and backend/app/skills.py (Senior-2 @ec28dfc).
 What was kept: the SKILLS vocabulary, CONTEXT_ONLY handling, negation idea, offset-preserving design.
 What was changed (reason in schema.md): the real dataset text has headings and sentences glued together
 ("SummaryDetail-oriented...", "needed.Computed ..."), so line-equals-heading section detection never fires.

@@ -4,7 +4,7 @@
 line in front of the job text, and B4 evidence selection (the sentences with requirements and matching CV evidence
 instead of the head of each text). Trained on D1 labels. AdamW, learning rate 3e-5, batch 16, 5 epochs, fp16, T4 GPU;
 best epoch by validation macro-F1. 22 trainings (`code/c_stage2_deberta_gpu.py`, every run in `runs/`, summary
-`deberta_512_all_runs.csv`, report `DeBERTa_512_Independent_Research_Brief.pdf`).
+`deberta_512_all_runs.csv`).
 
 | Configuration | Labels | Seeds | Accuracy | Macro-F1 | GF recall | GF precision | Potential recall |
 |---|---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@ run. Seed 44 is the seed closest to the mean.
 | DeBERTa + knowledge + evidence, D1 | 46 | 48.21 | 45.11 | 36.90 | 33.73 | 40.77 | 58.11 |
 | BERT-Tiny + Knowledge v1 (folder 05) | 42 | 49.29 | 43.21 | 39.08 | 35.24 | 23.42 | 68.14 |
 
-Correction to `test_s46/TEST_RESULT.md` and `README_original.md`: they say the BERT-Tiny + Knowledge model has no test
+Correction to `test_s46/TEST_RESULT.md`: it says the BERT-Tiny + Knowledge model has no test
 number and compare with older models without the knowledge line. It does have one (folder 05, row above), and that is
 the matched comparison: same test split, 512 tokens, knowledge line, one run each. The two models are close on test;
 DeBERTa is more balanced across the three classes. `TEST_PLAN.md` was written when BERT-Tiny was still the main model;

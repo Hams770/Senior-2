@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://example.org/hiremind/structured-evidence-v3.schema.json",
-  "title": "HireMind Structured Evidence Record v3 (extends Mervat v2)",
+  "title": "HireMind Structured Evidence Record v3 (extends v2)",
   "description": "Traceable CV and job-description evidence. Every record points to exact character offsets in the ORIGINAL text and carries span_sha256 so the pointer can be re-verified without storing the text. verbatim_text is present only in the private form. A requirement with no CV evidence is NOT a negative: see requirement_links in the pair record.",
   "type": "object",
   "additionalProperties": false,

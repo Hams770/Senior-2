@@ -21,13 +21,13 @@
 | 256_s44: SHA-256 matches | passed |
 | 256_s44: reproduces the CS4085 validation result | passed |
 | 512_s42: SHA-256 matches | passed |
-| 512_s42: reproduces Mervat's confusion matrix | passed |
+| 512_s42: reproduces the recorded confusion matrix | passed |
 | 512_s43: SHA-256 matches | passed |
-| 512_s43: reproduces Mervat's confusion matrix | passed |
+| 512_s43: reproduces the recorded confusion matrix | passed |
 | 512_s44: SHA-256 matches | passed |
-| 512_s44: reproduces Mervat's confusion matrix | passed |
+| 512_s44: reproduces the recorded confusion matrix | passed |
 | 512_w1.5_s42: SHA-256 matches | passed |
-| 512_w1.5_s42: reproduces Mervat's confusion matrix | passed |
+| 512_w1.5_s42: reproduces the recorded confusion matrix | passed |
 
 ## Good Fit review rules (mean of seeds 42, 43, 44)
 

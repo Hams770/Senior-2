@@ -39,7 +39,7 @@ TRAINING SETTINGS (from run logs)
 CHECKPOINTS
 - Seed 42: weights.pt SHA-256 cdd6b38503d708ecb9acd8a4be387893367013675e445b1693c56f9a6ada4d8b
   (Senior-2 final-results @1e2cc5e, 17,558,120 bytes; equals logged weights_sha256)
-- Seeds 43-49: NOT SAVED by the original workflow (no --save-weights). Mervat's 20-21 Nov GPU checkpoints
+- Seeds 43-49: NOT SAVED by the original workflow (no --save-weights). The 20-21 Nov GPU checkpoints
   are knowledge:0 control or evidence-feature arms, NOT Knowledge v1 -> they do not fill this gap.
 
 DEVICE WARNING

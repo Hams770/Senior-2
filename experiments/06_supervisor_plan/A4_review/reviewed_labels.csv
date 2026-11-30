@@ -1,4 +1,4 @@
-case_no,pair_id,row_uid,stratum,original_label_D0,reviewer1_label_Amina,reviewer2_label_Reema,R1_confidence,R2_confidence,review_group,adjudicated_label,decision,evidence_span_and_reason
+case_no,pair_id,row_uid,stratum,original_label_D0,reviewer1_label,reviewer2_label,R1_confidence,R2_confidence,review_group,adjudicated_label,decision,evidence_span_and_reason
 1,d13df54970c8c50c_00f52473f3708712,train_3857,RANDOM,Potential Fit,Potential Fit,Potential Fit,Medium,Low,AGREE_WITH_D0,Potential Fit,NO_CHANGE_ALL_AGREE,in private reviewer sheets (contain CV text)
 2,6cd3b1871b01ae0f_9fa711beb0770a61,train_3384,BOUNDARY,Potential Fit,Potential Fit,Potential Fit,Medium,Low,AGREE_WITH_D0,Potential Fit,NO_CHANGE_ALL_AGREE,in private reviewer sheets (contain CV text)
 3,e2a8b7d0ae1be8fb_562e09beba8f5311,train_4382,CLEANLAB,Potential Fit,Potential Fit,Potential Fit,Medium,Medium,AGREE_WITH_D0,Potential Fit,NO_CHANGE_ALL_AGREE,in private reviewer sheets (contain CV text)

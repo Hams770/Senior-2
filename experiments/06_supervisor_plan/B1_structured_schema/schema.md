@@ -1,6 +1,6 @@
 # B1 — Structured pair schema (v3)   · status: VERIFIED_COMPLETE for the B1 pass conditions (pointers + unknown≠negative); extraction ACCURACY is not claimed (see B2)
 
-Builds on Mervat's Structured Evidence Schema v2 and evidence_v2.py (team Drive, read-only; nothing was written there).
+Builds on the team's Structured Evidence Schema v2 and evidence_v2.py (team Drive, read-only; nothing was written there).
 Reuse was checked first. What was kept, and what had to change, is listed below.
 
 ## What a pair record looks like (`structured_pairs.jsonl`, one line per TRAIN pair)
@@ -34,7 +34,7 @@ Years-of-experience links are `YEARS_STATED_NOT_COMPARED`: the CV states duratio
 Order: sentence cue ("preferred", "a plus", "bonus" → PREFERRED; "required", "must", "minimum" → REQUIRED), then the section
 heading (Qualifications/Requirements → REQUIRED; Preferred/Bonus → PREFERRED), else `UNKNOWN`. Perks/Benefits/About-us sentences produce no requirements.
 
-## Changes from Mervat's v2 / evidence_v2.py, and why
+## Changes from v2 / evidence_v2.py, and why
 1. Section detection: this dataset glues headings and sentences together ("SummaryDetail-oriented…", "needed.Computed…") and has few line breaks.
    v2 expects a heading alone on a line, so on this data every CV section would be "other". v3 detects a heading as a prefix of a line.
 2. Spans: v2 returned the whole line as evidence, and here a line is a whole section. v3 points to the matched term and stores the sentence range as context.

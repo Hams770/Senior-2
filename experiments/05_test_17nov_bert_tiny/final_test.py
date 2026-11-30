@@ -2,7 +2,7 @@
 
 Fixed before opening the test split:
   final model   M0, 512 tokens, knowledge line (v1), 3 epochs, seed 42 (trained in the same CI run on CPU)
-  compared with M0-256 seed 42 (platform today) and M0-512 seed 42 (Mervat), on the same test pairs
+  compared with M0-256 seed 42 (platform today) and M0-512 seed 42, on the same test pairs
   review flag   P(Good Fit) >= 0.25 for the 512 models (team decision of 11 Nov), 0.225 for M0-256 (platform today)
 Writes test-results/final_test.md and .json.
 """
@@ -43,7 +43,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dl", required=True)
     ap.add_argument("--final", required=True, help="weights.pt of the final model")
-    ap.add_argument("--m512", required=True, help="Mervat's M0-512 seed 42 weights")
+    ap.add_argument("--m512", required=True, help="M0-512 seed 42 weights")
     a = ap.parse_args()
     sys.path.insert(0, str(Path(a.dl).resolve() / "src"))
     from hiremind_dl import load_config
@@ -57,7 +57,7 @@ def main():
     models = {
         "M0-256 seed 42 (platform today)": (ROOT / "backend/models/M0_s42_lr0.0001.pt", plain, 256, 0.225,
                                             "6ac7862edea03cba6c9f7854c45f7c7fc470b0c54518ebb8791f571f08997d71"),
-        "M0-512 seed 42 (Mervat)": (Path(a.m512), plain, 512, 0.25,
+        "M0-512 seed 42": (Path(a.m512), plain, 512, 0.25,
                                     "dcae9c17d21b2b8e3d9f4d687d19980ee8cce45e40f508ff328ee3a4454e0a0f"),
         "M0-512 + knowledge seed 42 (final)": (Path(a.final), know, 512, 0.25, None),
     }

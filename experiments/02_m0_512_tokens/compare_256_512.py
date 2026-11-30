@@ -2,7 +2,7 @@
 
 1. Checks every weights file against its SHA-256.
 2. Runs each model with the platform's inference path (pinned tokenizer, longest_first truncation) and checks that
-   the validation confusion matrices equal the recorded ones (CS4085 for 256, Mervat's run for 512).
+   the validation confusion matrices equal the recorded ones (CS4085 for 256, the recorded run for 512).
 3. Good Fit review rules on validation: P(Good Fit) threshold sweep and the top-2 rule, per seed and as a mean.
 4. CPU latency (1 thread, batch 1), model only and including tokenization.
 Writes test-results/compare_256_512.md and .json.
@@ -95,7 +95,7 @@ def main():
     pairs = list(zip(val.resume_text, val.job_description_text))
     y = val.label_id.to_numpy()
     tok = AutoTokenizer.from_pretrained(BASE, revision=REV)
-    mervat = json.loads((W / "mervat_validation_confusions.json").read_text())
+    recorded = json.loads((W / "recorded_512_validation_confusions.json").read_text())
 
     rep = {"validation_rows": len(y), "models": {}, "checks": {}}
     P = {}
@@ -117,9 +117,9 @@ def main():
             rep["checks"][f"{name}: reproduces the CS4085 validation result"] = all(
                 abs(x - y_) < 0.05 for x, y_ in zip((r["accuracy"], r["macro_f1"], r["good_fit_recall"]), rec))
         elif name == "512_w1.5_s42":
-            rep["checks"][f"{name}: reproduces Mervat's confusion matrix"] = r["confusion"] == WEIGHTED_CONFUSION
+            rep["checks"][f"{name}: reproduces the recorded confusion matrix"] = r["confusion"] == WEIGHTED_CONFUSION
         else:
-            rep["checks"][f"{name}: reproduces Mervat's confusion matrix"] = r["confusion"] == mervat[f"M0_s{name[-2:]}"]
+            rep["checks"][f"{name}: reproduces the recorded confusion matrix"] = r["confusion"] == recorded[f"M0_s{name[-2:]}"]
 
     rules = {}
     for L in (256, 512):

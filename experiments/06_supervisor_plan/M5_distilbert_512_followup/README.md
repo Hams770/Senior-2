@@ -1,6 +1,6 @@
 # DistilBERT at 512 tokens: follow-up to the supervisor's plan
 
-The DistilBERT runs in `FINAL_REPORT.pdf` used 384 input tokens, because 512 did not fit the CPU time budget, while the baseline (BERT-Tiny + Knowledge v1) used 512. This folder removes that limitation: every DistilBERT step of the plan was repeated at the full 512-token budget, on GPU, with 5 epochs.
+The DistilBERT runs of the plan used 384 input tokens, because 512 did not fit the CPU time budget, while the baseline (BERT-Tiny + Knowledge v1) used 512. This folder removes that limitation: every DistilBERT step of the plan was repeated at the full 512-token budget, on GPU, with 5 epochs.
 
 **Start with `DistilBERT_512_Supervisor_Brief.pdf`** (4-page brief for the supervisor). `DistilBERT_512_results.pdf` is the full 4-page results report with figures.
 

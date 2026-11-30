@@ -31,7 +31,7 @@
       "good_fit_reaching_hr_pct": 35.37117903930131,
       "good_fit_among_flagged_pct": 24.251497005988025
     },
-    "M0-512 seed 42 (Mervat)": {
+    "M0-512 seed 42": {
       "sha256": "dcae9c17d21b2b8e3d9f4d687d19980ee8cce45e40f508ff328ee3a4454e0a0f",
       "max_len": 512,
       "accuracy": 48.038658328595794,

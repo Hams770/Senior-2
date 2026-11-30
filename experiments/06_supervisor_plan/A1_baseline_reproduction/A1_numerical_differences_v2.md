@@ -53,9 +53,9 @@ a pair sitting on a decision boundary can flip.
 ## 5. Differences that are NOT reproduction noise (must not be mixed with this baseline)
 | Source | Why it differs | Treatment |
 |---|---|---|
-| GPU runs (`device: cuda`, Mervat 20–21 Nov) | Different kernels. Same seed, no-knowledge control, seed 42: CPU Good Fit recall 21.8% vs GPU 43.6% | Never compare a GPU run with this CPU baseline as "reproduction"; device is a controlled factor in A6/Phase D |
-| Mervat M4 `control` arm (`knowledge: 0`) | No knowledge line — a different model | Not Knowledge v1; not an A1 checkpoint |
-| Mervat M4 `evidence` arm | Different feature extractor (`evidence_features`) | Separate experiment (M4-3S-EV) |
+| GPU runs (`device: cuda`, 20–21 Nov) | Different kernels. Same seed, no-knowledge control, seed 42: CPU Good Fit recall 21.8% vs GPU 43.6% | Never compare a GPU run with this CPU baseline as "reproduction"; device is a controlled factor in A6/Phase D |
+| Earlier M4 `control` arm (`knowledge: 0`) | No knowledge line — a different model | Not Knowledge v1; not an A1 checkpoint |
+| Earlier M4 `evidence` arm | Different feature extractor (`evidence_features`) | Separate experiment (M4-3S-EV) |
 | `knowledge_6ep` (57.57%) | 6 epochs, not 3 | Historical alternative, not the baseline |
 | Historical test numbers (49.29%) | Test set, already opened | Reference only; not used in A1 |
 | Older 256-token M0 results | max_len 256 | Not this configuration |
