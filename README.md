@@ -94,7 +94,7 @@ non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are publ
 | RP-01 | NFR-08 | Same inputs and policy give the same score | ✅ Passed |
 | FT-01 | NFR-09 | 10 CV pairs differing in an irrelevant attribute | ✅ 0 differences in skills or score |
 | UT-01 | NFR-05 | 4 of 5 users finish a task in 5 minutes, SUS reported | ⏳ In progress with real participants ([kit](evaluation/ut01_usability/)) |
-| AT-01 | NFR-07 | Skill extraction micro-F1 ≥ 0.85 on 30 annotated CVs | ⏳ In progress: team annotation ([kit](evaluation/at01_extraction/)) |
+| AT-01 | NFR-07 | Skill extraction micro-F1 ≥ 0.85 on 30 annotated CVs | ⚠️ Done, target not met: micro-F1 **0.697** (precision 0.969, recall 0.544; two annotators, agreement 0.878). The parser rarely invents skills but misses implied and soft skills ([results](evaluation/at01_extraction/results/AT-01_results.md)) |
 
 ## 🧮 How a candidate is scored
 
