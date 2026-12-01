@@ -93,7 +93,7 @@ non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are publ
 | RT-01 | NFR-06 | Retries ≤ 2, invalid files rejected, data survives a restart | ✅ Passed |
 | RP-01 | NFR-08 | Same inputs and policy give the same score | ✅ Passed |
 | FT-01 | NFR-09 | 10 CV pairs differing in an irrelevant attribute | ✅ 0 differences in skills or score |
-| UT-01 | NFR-05 | 4 of 5 users finish a task in 5 minutes, SUS reported | ⏳ In progress with real participants ([kit](evaluation/ut01_usability/)) |
+| UT-01 | NFR-05 | 4 of 5 users finish a task in 5 minutes, SUS reported | ✅ Met: 5 of 5 participants finished every task within 5 minutes (median 3 min). SUS mean **52** (45–60), below the usual average of 68: users found it somewhat complex ([results](evaluation/ut01_usability/results/UT-01_results.md)) |
 | AT-01 | NFR-07 | Skill extraction micro-F1 ≥ 0.85 on 30 annotated CVs | ⚠️ Done, target not met: micro-F1 **0.697** (precision 0.969, recall 0.544; two annotators, agreement 0.878). The parser rarely invents skills but misses implied and soft skills ([results](evaluation/at01_extraction/results/AT-01_results.md)) |
 
 ## 🧮 How a candidate is scored
