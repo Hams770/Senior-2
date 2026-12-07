@@ -16,6 +16,8 @@ Team: Hams Aljohani · Rawan Khojah · Mervat Orri
 
 🗃️ **Dataset** and how to download it: [`dataset/`](dataset/)
 
+📸 **Screenshots** of every screen with the final model and demo data: [`docs/screenshots/`](docs/screenshots/)
+
 
 [![Tests](https://github.com/Hams770/Senior-2/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Hams770/Senior-2/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
@@ -178,7 +180,8 @@ which model made it.
 frontend/              screens (HTML, CSS, JavaScript): sign-in, 10 HR screens, candidate portal
 e2e/                   browser test that walks every screen and saves screenshots
 nfr/                   load, concurrency and restart tests
-evaluation/            FR-09 model check; kits for the tests that need people: UT-01 usability, AT-01 skill extraction accuracy; demo data
+evaluation/            FR-09 model check; kits for the tests that need people: UT-01 usability, AT-01 skill extraction accuracy; demo data; LLM API check
+docs/screenshots/      screenshots of every screen (demo data, final model)
 dataset/               the frozen data split (IDs only), the reviewed labels and the download script
 experiments/           every fit-classifier experiment, one folder each, from CS4085 M0 to the final DeBERTa (RESULTS.md)
 backend/app/
