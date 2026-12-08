@@ -89,7 +89,7 @@ async function submitAttempt(id, appId, n) {
 }
 async function feedback(appId) {
   const fb = await api(`/api/applications/${appId}/feedback`);
-  modal(`<div class="section-title mb-16">Feedback from HR</div>${fb.map(f => `<p style="line-height:1.7">${esc(f.text)}</p><div class="hm-note">${fmtDate(f.released_at)}</div>`).join('<div class="divider"></div>')}
+  modal(`<div class="section-title mb-16">Feedback from HR</div>${fb.map(f => `<p style="line-height:1.7;white-space:pre-line">${esc(f.text)}</p><div class="hm-note">${fmtDate(f.released_at)}</div>`).join('<div class="divider"></div>')}
     <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-ghost" onclick="closeModal()">Close</button></div>`);
 }
 </script>

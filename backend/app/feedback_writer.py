@@ -35,8 +35,18 @@ _EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 _PHONE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
 
 
+_HEADING = re.compile(r"^[ \t]*#{1,6}[ \t]*", re.M)
+_EMPHASIS = re.compile(r"(\*\*|__|(?<![\w*])\*(?=\S)|(?<=\S)\*(?![\w*]))")
+
+
 def redact(text: str) -> str:
     return _PHONE.sub("[phone]", _EMAIL.sub("[email]", text))
+
+
+def plain_text(text: str) -> str:
+    """The LLM sometimes answers in Markdown; candidates see plain text, so drop heading and emphasis marks."""
+    text = _EMPHASIS.sub("", _HEADING.sub("", text))
+    return re.sub(r"\n{3,}", "\n\n", text).strip()
 
 
 def fill(summary: dict) -> str:
@@ -90,7 +100,7 @@ def write_draft(summary: dict) -> tuple[str, str, str]:
             try:
                 text = _call_llm(summary)
                 if text:
-                    return redact(text), "llm", config.LLM_MODEL
+                    return plain_text(redact(text)), "llm", config.LLM_MODEL
             except httpx.HTTPStatusError as e:
                 log.warning("LLM call failed (%s): %s", e.response.status_code, e.response.text[:300])
                 if e.response.status_code < 500 and e.response.status_code != 429:

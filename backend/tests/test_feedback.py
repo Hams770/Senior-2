@@ -53,6 +53,10 @@ def test_tc18_release_only_after_approval(decided):
     seen = client.get(f"/api/applications/{app_id}/feedback", headers=cand).json()
     assert [s["text"] for s in seen] == [edited] and "draft" not in seen[0]
     assert client.post(f"/api/feedback/{fid}/approve", headers=hr, json={}).status_code == 409   # released is final
+    fid2 = client.post(f"/api/applications/{app_id}/feedback", headers=hr).json()["id"]   # a second release
+    client.post(f"/api/feedback/{fid2}/approve", headers=hr, json={"text": edited + " Good luck."})
+    client.post(f"/api/feedback/{fid2}/release", headers=hr)
+    assert [s["text"] for s in client.get(f"/api/applications/{app_id}/feedback", headers=cand).json()] == [edited + " Good luck."]
     other = candidate(client, "other@hm.test")
     assert client.get(f"/api/applications/{app_id}/feedback", headers=other).status_code == 403
 
@@ -73,12 +77,13 @@ def test_llm_used_when_key_set_and_redacted(decided, monkeypatch):
 
     def fake_post(url, **kw):
         sent.update(kw["json"])
-        return httpx.Response(200, json={"content": [{"type": "text", "text": "Dear applicant, call us on +966 55 123 4567."}]},
+        return httpx.Response(200, json={"content": [{"type": "text", "text": "# Feedback\n\n**Your strengths:** *clear* SQL work, 3 * 4 = 12.\nDear applicant, call us on +966 55 123 4567."}]},
                               request=httpx.Request("POST", url))
     monkeypatch.setattr(config, "LLM_API_KEY", "test-key")
     monkeypatch.setattr(feedback_writer.httpx, "post", fake_post)
     f = client.post(f"/api/applications/{app_id}/feedback", headers=hr).json()
     assert f["source"] == "llm" and "[phone]" in f["draft"] and "4567" not in f["draft"]
+    assert f["draft"].startswith("Feedback\n\nYour strengths: clear SQL work, 3 * 4 = 12.")   # Markdown removed
     prompt = sent["messages"][0]["content"]
     assert "Job title: Data Analyst" in prompt and "sara" not in prompt.lower()
 

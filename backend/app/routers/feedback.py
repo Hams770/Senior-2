@@ -99,8 +99,9 @@ def list_feedback(app_id: int, user: CurrentUser, db: DB):
     if user.role == "candidate":
         if app.candidate_id != user.id:
             raise HTTPException(403, "Not your application")
-        rows = db.scalars(select(Feedback).where(Feedback.application_id == app_id, Feedback.status == "released"))
-        return [view(f, False) for f in rows]
+        latest = db.scalars(select(Feedback).where(Feedback.application_id == app_id, Feedback.status == "released")
+                            .order_by(Feedback.id.desc()).limit(1)).first()
+        return [view(latest, False)] if latest else []  # a newer release replaces the earlier one
     hr_app(db, app_id, user)
     return [view(f, True) for f in db.scalars(select(Feedback).where(Feedback.application_id == app_id)
                                                .order_by(Feedback.id))]

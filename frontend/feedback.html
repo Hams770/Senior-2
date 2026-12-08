@@ -28,7 +28,7 @@ async function load() {
       <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px"><strong>${esc(r.candidate)}</strong>${statusBadge(r.decision)}
         ${f ? statusBadge(f.status) + (f.source === 'llm' ? `<span class="hm-note">drafted by ${esc(f.model)}</span>` : '<span class="hm-note">drafted from the template</span>') : ''}
         <button class="btn btn-ghost btn-sm" style="margin-left:auto" onclick="draft(${r.application_id})">${f ? 'New draft' : 'Draft feedback'}</button></div>
-      ${f ? (f.status === 'released' ? `<p style="font-size:14px;line-height:1.6">${esc(f.approved_text)}</p><div class="hm-note">Released ${fmtDate(f.released_at)}</div>`
+      ${f ? (f.status === 'released' ? `<p style="font-size:14px;line-height:1.6;white-space:pre-line">${esc(f.approved_text)}</p><div class="hm-note">Released ${fmtDate(f.released_at)}</div>`
         : `<textarea class="form-textarea" id="fb-${f.id}" rows="6">${esc(f.approved_text || f.draft)}</textarea>
           <div class="hm-row-actions" style="margin-top:8px"><button class="btn btn-ghost btn-sm" onclick="approve(${f.id})">Approve this text</button>
           ${f.status === 'approved' ? `<button class="btn btn-primary btn-sm" onclick="release(${f.id})">Release to candidate</button>` : ''}</div>`) : ''}
