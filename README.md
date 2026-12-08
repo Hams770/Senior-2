@@ -6,7 +6,7 @@
 
 **AI-Assisted Recruitment with Verified Skills and HR-Led Decisions** 🧠🤝
 
-CS4175 Senior Project II · Effat University
+CS4177 Senior Project II · Effat University
 
 Supervisors: Dr. Naila Marir · Dr. Fidaa Abed · Instructor: Dr. Naila Marir
 
@@ -80,7 +80,7 @@ By default the data is stored in SQLite (`backend/hiremind.db`). Settings go in 
 [`backend/.env.example`](backend/.env.example); the file is never committed): `DATABASE_URL` for PostgreSQL
 (`docker compose up -d` starts one), and `ANTHROPIC_API_KEY` to have feedback drafts written by the LLM instead of the template.
 
-🧪 **Tests:** `cd backend && pytest -q` (104 tests; 4 more run the real models when PyTorch is installed). On every push GitHub also runs a browser test of every screen and the
+🧪 **Tests:** `cd backend && pytest -q` (105 tests; 4 more run the real models when PyTorch is installed, 109 in total). On every push GitHub also runs a browser test of every screen and the
 non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are published to the `test-results` branch.
 
 ## 📊 Non-functional results (latest run, with the final DeBERTa model)
@@ -88,7 +88,7 @@ non-functional tests on PostgreSQL; the screenshots and `nfr_report.md` are publ
 | Test | Requirement | Target | Measured |
 |---|---|---|---|
 | PT-01 | NFR-01 | Dashboard p95 ≤ 2 s (10 users, 200 requests) | ✅ p95 1.2 s, 0 errors |
-| PT-02 | NFR-02 | CV analysis p95 ≤ 120 s over 50 CVs | ✅ p95 0.8 s with the DeBERTa fit prediction, 50/50 parsed and predicted |
+| PT-02 | NFR-02 | CV analysis p95 ≤ 120 s over 50 CVs | ✅ p95 0.74 s with the DeBERTa fit prediction, 50/50 parsed and predicted |
 | PT-03 | NFR-03 | 100 simultaneous applications, none lost or duplicated | ✅ 100 stored, 100 unique |
 | ST-01 | NFR-04 | No access outside role and ownership | ✅ 22 protected endpoints × anonymous / wrong role / other HR refused; forged, expired and tampered tokens refused |
 | RT-01 | NFR-06 | Retries ≤ 2, invalid files rejected, data survives a restart | ✅ Passed |
