@@ -18,7 +18,7 @@ Team: Hams Aljohani · Rawan Khojah · Mervat Orri
 
 📸 **Screenshots** of every screen with the final model and demo data: [`docs/screenshots/`](docs/screenshots/)
 
-📦 **Final deliverables** (report, presentation, demo videos and the cinematic video): [`deliverables/`](deliverables/)
+📦 **Final deliverables** (report, presentation and demo videos): [`deliverables/`](deliverables/)
 
 
 [![Tests](https://github.com/Hams770/Senior-2/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/Hams770/Senior-2/actions/workflows/tests.yml)
@@ -184,7 +184,7 @@ e2e/                   browser test that walks every screen and saves screenshot
 nfr/                   load, concurrency and restart tests
 evaluation/            FR-09 model check; kits for the tests that need people: UT-01 usability, AT-01 skill extraction accuracy; demo data; LLM API check
 docs/screenshots/      screenshots of every screen (demo data, final model)
-deliverables/          final report, presentation (PPTX and PDF), the two demo videos and the cinematic video
+deliverables/          final report, presentation (PPTX and PDF), and the two demo videos
 dataset/               the frozen data split (IDs only), the reviewed labels and the download script
 experiments/           every fit-classifier experiment, one folder each, from CS4085 M0 to the final DeBERTa (RESULTS.md)
 backend/app/

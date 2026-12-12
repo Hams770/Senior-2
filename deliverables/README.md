@@ -7,6 +7,5 @@
 | [HireMind_FinalPresentation.pdf](HireMind_FinalPresentation.pdf) | The same presentation as PDF |
 | [HireMind_Demo_2min.mp4](HireMind_Demo_2min.mp4) | Demo video (2 minutes): one candidate, Lina Hassan, from application, skill test and final score to HR-approved feedback (slide 7) |
 | [HireMind_Demo_Full.mp4](HireMind_Demo_Full.mp4) | Full platform walk-through (about 3.5 minutes) |
-| [HireMind_Cinematic_Video.mp4](HireMind_Cinematic_Video.mp4) | AI-assisted cinematic video (2 minutes): the problem, the platform workflow and the CS4085 deep learning results |
 
 All records in the videos are fictional demonstration data.
