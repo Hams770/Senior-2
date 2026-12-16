@@ -1,6 +1,6 @@
 # Fit classifier (FR-09), optional: without these the platform runs and shows the classifier as unavailable.
 # CPU build of PyTorch is enough. The final model (DeBERTa-v3-small) uses a SentencePiece tokenizer.
-torch>=2.2
+torch==2.15.0  # pinned: torch 2.16 removed torch.jit.script, which Transformers 4.51.3 needs
 transformers==4.51.3
 sentencepiece==0.2.0
 protobuf>=4.25
